@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>建筑机器人全球合作与厂商出海平台 | Global Construction Robotics Cooperation Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#F0F4F8',
+              100: '#D9E2EC',
+              200: '#BCCCDC',
+              500: '#335C81',
+              600: '#2B5B84',
+              700: '#1B365D',
+              800: '#132744',
+              900: '#0C1A2E'
+            },
+            accent: {
+              50: '#FFFBEB',
+              500: '#D97706',
+              600: '#B45309'
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"PingFang SC"', '"Microsoft YaHei"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Language display modes */
+    body.lang-zh .t-en { display: none !important; }
+    body.lang-en .t-zh { display: none !important; }
+    body.lang-bi .t-en-block { display: block; }
+    body.lang-zh .t-en-block { display: none !important; }
+    body.lang-en .t-zh-block { display: none !important; }
+
+    /* Smooth custom chip transitions */
+    .chip-btn {
+      transition: all 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chip-btn.selected {
+      background-color: #1B365D;
+      color: #FFFFFF;
+      border-color: #1B365D;
+      box-shadow: 0 2px 6px rgba(27, 54, 93, 0.22);
+    }
+    .chip-btn.selected .chip-sub {
+      color: #CBD5E1;
+    }
+    .chip-btn:hover:not(.selected) {
+      border-color: #2B5B84;
+      background-color: #F0F4F8;
+    }
+
+    /* Vendor track amber accent chips */
+    .vendor-chip.selected {
+      background-color: #B45309;
+      color: #FFFFFF;
+      border-color: #B45309;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.22);
+    }
+    .vendor-chip.selected .chip-sub {
+      color: #FDE68A;
+    }
+    .vendor-chip:hover:not(.selected) {
+      border-color: #D97706;
+      background-color: #FFFBEB;
+    }
+
+    /* Track selection cards */
+    .track-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .track-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(27, 54, 93, 0.12);
+    }
+
+    /* Field error state */
+    .field-error {
+      border-color: #DC2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUpFade 0.22s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased lang-bi min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 bg-navy-700 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 min-w-0 text-left cursor-pointer hover:opacity-95 transition">
+        <div class="w-9 h-9 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 0c2.5 2.7 4 6.2 4 10s-1.5 7.3-4 10m0-20c-2.5 2.7-4 6.2-4 10s1.5 7.3 4 10M2 12h20" />
+          </svg>
+        </div>
+        <div class="leading-tight truncate">
+          <div class="font-semibold text-sm sm:text-base tracking-tight truncate">
+            <span class="t-zh">建筑机器人全球合作需求平台</span>
+            <span class="t-en font-normal text-slate-200 text-xs sm:text-sm ml-1">Global Robotics Cooperation</span>
+          </div>
+          <div class="text-[11px] text-slate-300 truncate">
+            <span class="t-zh">《机器人出海报告》第10.3节官方联络入口</span>
+            <span class="t-en"> · Official Portal (Section 10.3)</span>
+          </div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- Language Switcher -->
+        <div class="inline-flex rounded-lg bg-navy-800/90 p-0.5 border border-white/15 text-xs" role="group" aria-label="Language Switcher">
+          <button type="button" data-set-lang="bi" class="lang-switch px-2.5 py-1.5 rounded-md font-medium bg-white text-navy-800 shadow-sm cursor-pointer">双语</button>
+          <button type="button" data-set-lang="zh" class="lang-switch px-2.5 py-1.5 rounded-md font-medium text-slate-200 hover:text-white cursor-pointer">中文</button>
+          <button type="button" data-set-lang="en" class="lang-switch px-2.5 py-1.5 rounded-md font-medium text-slate-200 hover:text-white cursor-pointer">EN</button>
+        </div>
+
+        <!-- QR Code Generator Button -->
+        <button type="button" id="openQrBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-medium shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 3h.01M18 15h3v3h-3v-3zm0 6h3v-3m-6 3h3" />
+          </svg>
+          <span class="t-zh">二维码</span>
+          <span class="t-en">QR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 0: DUAL-TRACK LANDING SELECTOR (Default on QR Scan)  -->
+    <!-- ========================================================= -->
+    <section id="trackSelectorView" class="space-y-5">
+      <!-- Unified Welcome Banner -->
+      <div class="bg-gradient-to-br from-navy-800 via-navy-700 to-navy-600 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-medium mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="t-zh">《机器人出海报告》第10.3节 · 官方双向对接入口</span>
+          <span class="t-en">Section 10.3 · Official Two-Way Cooperation Portal</span>
+        </div>
+        <h1 class="text-xl sm:text-3xl font-bold tracking-tight">
+          <span class="t-zh-block">请选择您的合作身份</span>
+          <span class="t-en-block text-base sm:text-xl font-medium text-slate-200 mt-1">Select Your Cooperation Track</span>
+        </h1>
+        <p class="mt-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
+          <span class="t-zh-block">中建研科技联合“建筑机器人超市平台”与“国际建筑机器人赛事联盟（ICRCA）”，为海外需求方与中国建筑机器人厂商提供精准双向对接。</span>
+          <span class="t-en-block mt-1 text-slate-300">Powered by CABR Tech, Construction Robot Marketplace, and ICRCA — bridging global construction demand with leading Chinese robotics manufacturers.</span>
+        </p>
+      </div>
+
+      <!-- Two Primary Track Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Card A: Overseas Demand & International Partners -->
+        <button type="button" id="chooseDemandTrackBtn"
+          class="track-card group text-left bg-white rounded-2xl border-2 border-slate-200 hover:border-navy-600 p-6 flex flex-col justify-between shadow-sm cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-700 border border-navy-100 flex items-center justify-center group-hover:bg-navy-700 group-hover:text-white transition">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-navy-50 text-navy-700 text-[11px] font-bold">
+                <span class="t-zh">通道一 · 需求方</span>
+                <span class="t-en">Track 1 · Demand</span>
+              </span>
+            </div>
+
+            <h2 class="text-lg sm:text-xl font-bold text-navy-800 group-hover:text-navy-700">
+              <span class="t-zh-block">海外需求与项目合作</span>
+              <span class="t-en-block text-sm font-semibold text-navy-600 mt-0.5">Overseas Demand &amp; Project Cooperation</span>
+            </h2>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <span class="t-zh-block">适用于海外总包商（EPC）、开发商、分包商、区域代理/租赁商及科研机构，提交项目场景需求、采购/租赁/RaaS 或联合试点意向。</span>
+              <span class="t-en-block mt-1 text-slate-500">For overseas EPCs, developers, subcontractors, distributors &amp; institutes submitting project scenarios, procurement/rental, or pilot requests.</span>
+            </p>
+
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-600">
+              <li class="flex items-center gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span class="t-zh">免费获取定制选型与 ROI 初步评估</span><span class="t-en"> Free robot selection &amp; ROI assessment</span></li>
+              <li class="flex items-center gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span class="t-zh">匹配经核验的中国头部机器人厂商</span><span class="t-en"> Verified Chinese manufacturer shortlist</span></li>
+              <li class="flex items-center gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span class="t-zh">样机试用、工况踏勘与合规支持</span><span class="t-en"> Prototype trial, site audit &amp; compliance</span></li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-navy-700">
+            <span>
+              <span class="t-zh">进入海外需求填报</span>
+              <span class="t-en"> Submit Project Demand</span>
+            </span>
+            <span class="w-8 h-8 rounded-full bg-navy-50 group-hover:bg-navy-700 group-hover:text-white flex items-center justify-center transition">→</span>
+          </div>
+        </button>
+
+        <!-- Card B: Chinese Robotics Manufacturers & Product Recommendation -->
+        <button type="button" id="chooseVendorTrackBtn"
+          class="track-card group text-left bg-white rounded-2xl border-2 border-slate-200 hover:border-amber-500 p-6 flex flex-col justify-between shadow-sm cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold">
+                <span class="t-zh">通道二 · 中国厂商</span>
+                <span class="t-en">Track 2 · Suppliers</span>
+              </span>
+            </div>
+
+            <h2 class="text-lg sm:text-xl font-bold text-navy-800 group-hover:text-amber-700">
+              <span class="t-zh-block">中国建筑机器人厂商合作与产品推荐</span>
+              <span class="t-en-block text-sm font-semibold text-amber-700 mt-0.5">Chinese Manufacturer Cooperation &amp; Product Submission</span>
+            </h2>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <span class="t-zh-block">适用于中国建筑机器人整机厂商、智能建造软件及配套设备企业，推荐核心产品入库出海、入驻机器人超市、对接海外项目与国际赛事。</span>
+              <span class="t-en-block mt-1 text-slate-500">For Chinese construction robot OEMs &amp; tech vendors recommending flagship products for overseas matching, Marketplace listing &amp; ICRCA.</span>
+            </p>
+
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-600">
+              <li class="flex items-center gap-1.5"><span class="text-amber-600 font-bold">✓</span><span class="t-zh">推荐产品入驻“建筑机器人超市”出海库</span><span class="t-en"> Featured listing in Robot Marketplace</span></li>
+              <li class="flex items-center gap-1.5"><span class="text-amber-600 font-bold">✓</span><span class="t-zh">优先对接海外 EPC 真实采购与试点需求</span><span class="t-en"> Direct matching with overseas EPC demands</span></li>
+              <li class="flex items-center gap-1.5"><span class="text-amber-600 font-bold">✓</span><span class="t-zh">共享23国合规辅导与 ICRCA 国际赛事背书</span><span class="t-en"> Compliance guidance &amp; ICRCA benchmarking</span></li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-amber-700">
+            <span>
+              <span class="t-zh">进入厂商合作与产品推荐</span>
+              <span class="t-en"> Recommend Products</span>
+            </span>
+            <span class="w-8 h-8 rounded-full bg-amber-50 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center transition">→</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Quick SLA Strip -->
+      <div class="bg-white rounded-xl border border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span>
+            <span class="t-zh font-medium text-slate-700">响应承诺：</span><span class="t-en font-medium text-slate-700">Response SLA: </span>
+            <span class="t-zh">提交后 5 个工作日内由中建研科技对接团队完成核验与反馈</span>
+            <span class="t-en"> CABR Tech matching team responds within 5 business days</span>
+          </span>
+        </div>
+        <span class="text-navy-700 font-semibold">zhaozheyi@cabr-sh.com</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVE TRACK SWITCHER BAR (Shown inside either form)      -->
+    <!-- ========================================================= -->
+    <div id="activeTrackBar" class="hidden mb-4 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" id="backToSelectorBtn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-navy-700 transition cursor-pointer">
+        <span>←</span>
+        <span class="t-zh">返回选择身份</span>
+        <span class="t-en">Switch Identity</span>
+      </button>
+
+      <div class="inline-flex rounded-xl bg-slate-200/80 p-1 text-xs font-semibold">
+        <button type="button" id="tabDemandBtn" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
+          <span class="t-zh">海外需求合作</span>
+          <span class="t-en"> Overseas Demand</span>
+        </button>
+        <button type="button" id="tabVendorBtn" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
+          <span class="t-zh">中国厂商产品推荐</span>
+          <span class="t-en"> Chinese Vendors</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TRACK 1: OVERSEAS DEMAND & PROJECT COOPERATION            -->
+    <!-- ========================================================= -->
+    <div id="demandTrackContainer" class="hidden">
+      <!-- Hero Banner -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-5">
+        <div class="bg-gradient-to-r from-navy-700 via-navy-600 to-navy-700 px-5 py-6 sm:px-7 sm:py-7 text-white">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-medium mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="t-zh">通道一 · 5个工作日内完成资质核验与需求匹配反馈</span>
+            <span class="t-en">Track 1 · Verified matching &amp; response within 5 business days</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            <span class="t-zh-block">全球合作与建筑机器人需求提交表</span>
+            <span class="t-en-block text-base sm:text-lg font-medium text-slate-200 mt-0.5">Global Cooperation &amp; Construction Robotics Demand Form</span>
+          </h1>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
+            <span class="t-zh-block">面向海外总包商、开发商、专业分包商、代理商及科研机构，提供中国建筑机器人选型匹配、合规准入支持、样机试点与长期商务合作通道。</span>
+            <span class="t-en-block mt-1 text-slate-300">Connecting overseas EPC contractors, developers, distributors, and research partners with verified Chinese construction robotics solutions, compliance support, and pilot programs.</span>
+          </p>
+        </div>
+
+        <!-- Quick Utility Bar & Benefits Toggle -->
+        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <button type="button" id="toggleBenefitsBtn" class="inline-flex items-center gap-1.5 text-navy-700 font-semibold hover:text-navy-600 cursor-pointer">
+            <svg id="benefitsChevron" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+            <span class="t-zh">查看提交需求可获得的三阶段专属权益</span>
+            <span class="t-en">View 3-Stage Partner Benefits</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="fillDemoBtn" class="px-2.5 py-1 rounded-md border border-navy-200 bg-white text-navy-700 hover:bg-navy-50 font-medium transition cursor-pointer">
+              <span class="t-zh">填充示例</span>
+              <span class="t-en">Demo Fill</span>
+            </button>
+            <button type="button" id="resetFormBtn" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 font-medium transition cursor-pointer">
+              <span class="t-zh">清空</span>
+              <span class="t-en">Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible 3-Stage Benefits Panel -->
+        <div id="benefitsPanel" class="hidden border-t border-slate-200 bg-white px-5 py-4 sm:px-7">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+            <div class="rounded-xl border border-navy-100 bg-navy-50/50 p-3.5">
+              <div class="flex items-center gap-2 font-bold text-navy-700 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-navy-700 text-white flex items-center justify-center text-[11px]">1</span>
+                <span>
+                  <span class="t-zh">需求提交阶段</span>
+                  <span class="t-en block text-[11px] font-medium text-navy-600">Upon Submission</span>
+                </span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 leading-relaxed">
+                <li>
+                  <span class="t-zh">• 免费获取《定制化选型与ROI初步评估报告》</span>
+                  <span class="t-en block text-slate-500">• Free tailored robot selection &amp; ROI assessment</span>
+                </li>
+                <li>
+                  <span class="t-zh">• 优先获取经核验的中国头部厂商适配清单</span>
+                  <span class="t-en block text-slate-500">• Verified shortlist of top Chinese manufacturers</span>
+                </li>
+                <li>
+                  <span class="t-zh">• 获赠《机器人出海报告》核心英文摘要及合规简报</span>
+                  <span class="t-en block text-slate-500">• Executive English report summary &amp; compliance brief</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-navy-100 bg-navy-50/50 p-3.5">
+              <div class="flex items-center gap-2 font-bold text-navy-700 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-navy-600 text-white flex items-center justify-center text-[11px]">2</span>
+                <span>
+                  <span class="t-zh">对接与试点阶段</span>
+                  <span class="t-en block text-[11px] font-medium text-navy-600">Matching &amp; Pilot</span>
+                </span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 leading-relaxed">
+                <li>
+                  <span class="t-zh">• 优先样机试用权及优惠试机政策</span>
+                  <span class="t-en block text-slate-500">• Priority prototype trials &amp; preferential trial terms</span>
+                </li>
+                <li>
+                  <span class="t-zh">• 中方工程师免费远程/现场工况踏勘与工艺指导</span>
+                  <span class="t-en block text-slate-500">• Free remote/on-site engineering assessment</span>
+                </li>
+                <li>
+                  <span class="t-zh">• 受邀参加标杆工地考察与国际峰会对接会</span>
+                  <span class="t-en block text-slate-500">• Invitations to benchmark site tours &amp; summits</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5">
+              <div class="flex items-center gap-2 font-bold text-amber-800 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center text-[11px]">3</span>
+                <span>
+                  <span class="t-zh">规模化合作阶段</span>
+                  <span class="t-en block text-[11px] font-medium text-amber-700">Scale-up Partnership</span>
+                </span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 leading-relaxed">
+                <li>
+                  <span class="t-zh">• 首单商务优惠、核心备件优先保障与延长质保</span>
+                  <span class="t-en block text-slate-500">• First-order incentives, priority spares &amp; extended warranty</span>
+                </li>
+                <li>
+                  <span class="t-zh">• 本地操作员免费认证培训支持</span>
+                  <span class="t-en block text-slate-500">• Complimentary local operator certification training</span>
+                </li>
+                <li>
+                  <span class="t-zh">• 入选“国际示范案例”，获超市平台与ICRCA全球曝光</span>
+                  <span class="t-en block text-slate-500">• Featured global showcase via Marketplace &amp; ICRCA</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Indicator -->
+      <div id="progressBarWrap" class="mb-5 bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-2">
+          <span>
+            <span class="t-zh">表单填写进度</span>
+            <span class="t-en">Form Completion</span>
+          </span>
+          <span id="progressText" class="text-navy-700 font-bold">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressFill" class="h-full bg-navy-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Main Overseas Demand Form -->
+      <form id="cooperationForm" novalidate class="space-y-5">
+
+        <!-- SECTION 1: Organization & Contact -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+          <div class="flex items-start gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div class="w-8 h-8 rounded-lg bg-navy-700 text-white font-bold text-sm flex items-center justify-center shrink-0">01</div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-navy-800">
+                <span class="t-zh">基础与机构信息</span>
+                <span class="t-en block text-sm font-medium text-slate-500">Organization &amp; Contact Information</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Organization Name -->
+            <div class="sm:col-span-2">
+              <label for="orgName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">机构/企业名称</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Organization / Company Name</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <input type="text" id="orgName" name="orgName" required
+                placeholder="例如：中建海外 / ABC Construction Group"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition" />
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="orgName">
+                <span class="t-zh">请填写机构名称</span><span class="t-en"> Please enter your organization name.</span>
+              </p>
+            </div>
+
+            <!-- Organization Type -->
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">机构类型</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Organization Type</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <div id="orgTypeGroup" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2" role="radiogroup"></div>
+              <input type="hidden" id="orgType" name="orgType" required />
+              <p class="err-msg hidden mt-1.5 text-xs text-red-600" data-for="orgType">
+                <span class="t-zh">请选择机构类型</span><span class="t-en"> Please select an organization type.</span>
+              </p>
+            </div>
+
+            <!-- Country / Region -->
+            <div class="sm:col-span-2">
+              <label for="country" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">所在国家 / 目标市场区域</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Country / Target Market Region</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <select id="country" name="country" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition">
+                <option value="">-- 请选择国家或地区 / Select Country or Region --</option>
+                <optgroup label="美国市场 / United States">
+                  <option value="美国 / United States">美国 / United States</option>
+                </optgroup>
+                <optgroup label="东盟市场 / ASEAN">
+                  <option value="新加坡 / Singapore">新加坡 / Singapore</option>
+                  <option value="印度尼西亚 / Indonesia">印度尼西亚 / Indonesia</option>
+                  <option value="越南 / Vietnam">越南 / Vietnam</option>
+                  <option value="马来西亚 / Malaysia">马来西亚 / Malaysia</option>
+                  <option value="菲律宾 / Philippines">菲律宾 / Philippines</option>
+                  <option value="泰国 / Thailand">泰国 / Thailand</option>
+                </optgroup>
+                <optgroup label="中东与海湾市场 / Middle East & GCC">
+                  <option value="沙特阿拉伯 / Saudi Arabia">沙特阿拉伯 / Saudi Arabia</option>
+                  <option value="阿联酋 / UAE">阿联酋 / UAE</option>
+                  <option value="卡塔尔 / Qatar">卡塔尔 / Qatar</option>
+                  <option value="科威特 / Kuwait">科威特 / Kuwait</option>
+                  <option value="阿曼 / Oman">阿曼 / Oman</option>
+                  <option value="巴林 / Bahrain">巴林 / Bahrain</option>
+                </optgroup>
+                <optgroup label="东亚市场 / East Asia">
+                  <option value="韩国 / South Korea">韩国 / South Korea</option>
+                  <option value="中国香港 / Hong Kong, China">中国香港 / Hong Kong, China</option>
+                  <option value="中国台湾 / Taiwan, China">中国台湾 / Taiwan, China</option>
+                </optgroup>
+                <optgroup label="欧洲、澳新、加拿大及俄罗斯 / Europe, ANZ, Canada & Russia">
+                  <option value="欧洲 / Europe (EU & UK)">欧洲 / Europe (EU &amp; UK)</option>
+                  <option value="澳大利亚与新西兰 / Australia & New Zealand">澳大利亚与新西兰 / Australia &amp; New Zealand</option>
+                  <option value="加拿大 / Canada">加拿大 / Canada</option>
+                  <option value="俄罗斯 / Russia">俄罗斯 / Russia</option>
+                </optgroup>
+                <optgroup label="新兴市场 / Emerging Markets">
+                  <option value="中亚 / Central Asia">中亚 / Central Asia</option>
+                  <option value="巴西与南美 / Brazil & South America">巴西与南美 / Brazil &amp; South America</option>
+                  <option value="印度 / India">印度 / India</option>
+                </optgroup>
+                <optgroup label="其他 / Other">
+                  <option value="中国内地 / Mainland China">中国内地 / Mainland China</option>
+                  <option value="其他国家或地区 / Other">其他国家或地区 / Other</option>
+                </optgroup>
+              </select>
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="country">
+                <span class="t-zh">请选择所在国家或目标市场</span><span class="t-en"> Please select a country or region.</span>
+              </p>
+            </div>
+
+            <!-- Contact Name & Title -->
+            <div>
+              <label for="contactName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">联系人姓名与职位</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Contact Name &amp; Title</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <input type="text" id="contactName" name="contactName" required
+                placeholder="例如：张明 / Project Director"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition" />
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="contactName">
+                <span class="t-zh">请填写联系人姓名与职位</span><span class="t-en"> Please enter contact name and title.</span>
+              </p>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">电子邮箱</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Business Email</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <input type="email" id="email" name="email" required
+                placeholder="name@company.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition" />
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="email">
+                <span class="t-zh">请填写有效的电子邮箱</span><span class="t-en"> Please enter a valid email address.</span>
+              </p>
+            </div>
+
+            <!-- Phone / WhatsApp / WeChat -->
+            <div class="sm:col-span-2">
+              <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">电话 / WhatsApp / 微信号</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Phone / WhatsApp / WeChat</span>
+              </label>
+              <input type="text" id="phone" name="phone"
+                placeholder="+65 9XXX XXXX / WeChat ID"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition" />
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Project & Scenario -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+          <div class="flex items-start gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div class="w-8 h-8 rounded-lg bg-navy-700 text-white font-bold text-sm flex items-center justify-center shrink-0">02</div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-navy-800">
+                <span class="t-zh">项目与施工场景需求</span>
+                <span class="t-en block text-sm font-medium text-slate-500">Project &amp; Construction Scenario Requirements</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">项目类型（可多选）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Project Type (Multi-select)</span>
+              </label>
+              <div id="projectTypeGroup" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">拟应用施工工序 / 机器人类型（可多选）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Target Construction Processes (Multi-select)</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <div id="processGroup" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+              <p class="err-msg hidden mt-1.5 text-xs text-red-600" data-for="processes">
+                <span class="t-zh">请至少选择一项拟应用的施工工序</span><span class="t-en"> Please select at least one target process.</span>
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="timeline" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  <span class="t-zh">预计开工 / 进场时间</span>
+                  <span class="t-en font-normal text-slate-500 text-xs ml-1">Expected Deployment Timeline</span>
+                </label>
+                <select id="timeline" name="timeline"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition">
+                  <option value="">-- 请选择 / Select Timeline --</option>
+                  <option value="3个月内 / Within 3 months">3个月内 / Within 3 months</option>
+                  <option value="3–6个月 / 3–6 months">3–6个月 / 3–6 months</option>
+                  <option value="6–12个月 / 6–12 months">6–12个月 / 6–12 months</option>
+                  <option value="12个月以上 / 12+ months">12个月以上 / 12+ months</option>
+                  <option value="前期调研与储备 / Exploratory">前期调研与储备 / Exploratory</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="workload" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  <span class="t-zh">预计作业面积 / 工程量规模</span>
+                  <span class="t-en font-normal text-slate-500 text-xs ml-1">Estimated Area or Workload</span>
+                </label>
+                <input type="text" id="workload" name="workload"
+                  placeholder="例如：50,000 m² / 3栋高层住宅"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="techNotes" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">现场作业环境与技术要求补充</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Site Conditions &amp; Technical Notes</span>
+              </label>
+              <textarea id="techNotes" name="techNotes" rows="3"
+                placeholder="例如：供电电压/频段、高温沙尘环境、BIM模型接口、楼层电梯承重限制等 / e.g., power supply, climate, BIM integration, hoist limits..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition resize-y"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Cooperation Mode & Compliance -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+          <div class="flex items-start gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div class="w-8 h-8 rounded-lg bg-navy-700 text-white font-bold text-sm flex items-center justify-center shrink-0">03</div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-navy-800">
+                <span class="t-zh">合作模式与合规偏好</span>
+                <span class="t-en block text-sm font-medium text-slate-500">Cooperation Mode &amp; Compliance Preferences</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">意向合作模式（可多选）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Preferred Cooperation Mode (Multi-select)</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <div id="coopModeGroup" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+              <p class="err-msg hidden mt-1.5 text-xs text-red-600" data-for="coopModes">
+                <span class="t-zh">请至少选择一种意向合作模式</span><span class="t-en"> Please select at least one cooperation mode.</span>
+              </p>
+            </div>
+
+            <div>
+              <label for="budget" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">目标预算区间（美元 / USD）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Target Budget Range (USD)</span>
+              </label>
+              <select id="budget" name="budget"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600 transition">
+                <option value="">-- 请选择 / Select Budget --</option>
+                <option value="5万美元以下 / Under $50,000">5万美元以下 / Under $50,000</option>
+                <option value="5万–20万美元 / $50,000 – $200,000">5万–20万美元 / $50,000 – $200,000</option>
+                <option value="20万–50万美元 / $200,000 – $500,000">20万–50万美元 / $200,000 – $500,000</option>
+                <option value="50万美元以上 / Over $500,000">50万美元以上 / Over $500,000</option>
+                <option value="待评估与洽谈 / To Be Discussed">待评估与洽谈 / To Be Discussed</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">当地强制认证与准入要求（可多选）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Local Compliance &amp; Certification Requirements</span>
+              </label>
+              <div id="complianceGroup" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="rounded-xl bg-navy-50/70 border border-navy-100 p-4 space-y-2.5">
+              <div class="text-xs font-bold text-navy-800 uppercase tracking-wide">
+                <span class="t-zh">同步对接平台与联盟（可选）</span>
+                <span class="t-en"> · Optional Ecosystem Channels</span>
+              </div>
+              <label class="flex items-start gap-2.5 cursor-pointer text-sm">
+                <input type="checkbox" id="joinMarketplace" class="mt-1 w-4 h-4 rounded border-slate-300 text-navy-700 focus:ring-navy-600" />
+                <span>
+                  <span class="t-zh font-medium text-slate-800">同步对接“建筑机器人超市平台”（一站式选型、比价、租买与维保）</span>
+                  <span class="t-en block text-xs text-slate-600">Connect with Construction Robot Marketplace (one-stop selection, rental, purchase &amp; support)</span>
+                </span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer text-sm">
+                <input type="checkbox" id="joinIcrca" class="mt-1 w-4 h-4 rounded border-slate-300 text-navy-700 focus:ring-navy-600" />
+                <span>
+                  <span class="t-zh font-medium text-slate-800">同时咨询加入“国际建筑机器人赛事联盟（ICRCA）”及国际赛事合作</span>
+                  <span class="t-en block text-xs text-slate-600">Inquire about joining ICRCA (International Construction Robotics Competition Alliance)</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Submit Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+          <p class="text-xs text-slate-500 text-center sm:text-left">
+            <span class="t-zh">提交后将立即生成专属需求回执与一键邮件发送入口，您的信息仅用于商务对接。</span>
+            <span class="t-en block">Generates an instant structured receipt &amp; email dispatch. Data is used strictly for partner matching.</span>
+          </p>
+          <button type="submit"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-700 hover:bg-navy-800 text-white font-semibold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="t-zh">提交合作需求</span>
+            <span class="t-en">Submit Demand</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TRACK 2: CHINESE MANUFACTURER & PRODUCT SUBMISSION        -->
+    <!-- ========================================================= -->
+    <div id="vendorTrackContainer" class="hidden">
+      <!-- Vendor Hero Banner -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-5">
+        <div class="bg-gradient-to-r from-navy-800 via-amber-800 to-amber-700 px-5 py-6 sm:px-7 sm:py-7 text-white">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-medium mb-3">
+            <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+            <span class="t-zh">通道二 · 中国建筑机器人出海产品库与合作登记</span>
+            <span class="t-en">Track 2 · Chinese Robotics Export Catalog &amp; Partner Onboarding</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            <span class="t-zh-block">中国建筑机器人厂商合作与产品推荐表</span>
+            <span class="t-en-block text-base sm:text-lg font-medium text-amber-100 mt-0.5">Chinese Manufacturer Cooperation &amp; Product Recommendation Form</span>
+          </h1>
+          <p class="mt-2.5 text-xs sm:text-sm text-amber-50 leading-relaxed max-w-2xl">
+            <span class="t-zh-block">诚邀中国建筑机器人整机厂商、软件及配套企业推荐优势产品，零门槛入驻“建筑机器人超市平台”，共享海外项目需求、合规辅导与 ICRCA 国际赛事渠道。</span>
+            <span class="t-en-block mt-1 text-amber-100/90">Submit flagship construction robotics products to join the Construction Robot Marketplace, match with overseas EPC demands, and access ICRCA global channels.</span>
+          </p>
+        </div>
+
+        <!-- Utility Bar & Vendor Benefits Toggle -->
+        <div class="px-5 py-3 bg-amber-50/60 border-t border-amber-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <button type="button" id="toggleVendorBenefitsBtn" class="inline-flex items-center gap-1.5 text-amber-900 font-semibold hover:text-amber-700 cursor-pointer">
+            <svg id="vendorBenefitsChevron" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+            <span class="t-zh">查看中国厂商入库可获得的三项出海赋能权益</span>
+            <span class="t-en">View Manufacturer Export Empowerment Benefits</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="fillVendorDemoBtn" class="px-2.5 py-1 rounded-md border border-amber-300 bg-white text-amber-800 hover:bg-amber-50 font-medium transition cursor-pointer">
+              <span class="t-zh">填充厂商示例</span>
+              <span class="t-en">Vendor Demo</span>
+            </button>
+            <button type="button" id="resetVendorFormBtn" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 font-medium transition cursor-pointer">
+              <span class="t-zh">清空</span>
+              <span class="t-en">Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Vendor Benefits Panel -->
+        <div id="vendorBenefitsPanel" class="hidden border-t border-amber-100 bg-white px-5 py-4 sm:px-7">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+            <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5">
+              <div class="flex items-center gap-2 font-bold text-amber-900 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center text-[11px]">1</span>
+                <span>
+                  <span class="t-zh">零门槛入驻与全球曝光</span>
+                  <span class="t-en block text-[11px] font-medium text-amber-700">Marketplace Listing</span>
+                </span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 leading-relaxed">
+                <li><span class="t-zh">• 推荐产品免费上架“建筑机器人超市”出海专区</span><span class="t-en block text-slate-500">• Free listing on Construction Robot Marketplace</span></li>
+                <li><span class="t-zh">• 择优收录至《机器人出海报告》及国际推广案例集</span><span class="t-en block text-slate-500">• Featured in Overseas Report &amp; global casebooks</span></li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-navy-100 bg-navy-50/50 p-3.5">
+              <div class="flex items-center gap-2 font-bold text-navy-800 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-navy-700 text-white flex items-center justify-center text-[11px]">2</span>
+                <span>
+                  <span class="t-zh">海外需求精准匹配</span>
+                  <span class="t-en block text-[11px] font-medium text-navy-600">Demand Matching</span>
+                </span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 leading-relaxed">
+                <li><span class="t-zh">• 优先推送经核验的海外 EPC、开发商与代理商需求</span><span class="t-en block text-slate-500">• Priority access to verified overseas EPC leads</span></li>
+                <li><span class="t-zh">• 共享23国准入认证（CE/UL/SASO等）合规辅导</span><span class="t-en block text-slate-500">• Regional compliance &amp; certification advisory</span></li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-navy-100 bg-navy-50/50 p-3.5">
+              <div class="flex items-center gap-2 font-bold text-navy-800 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-navy-600 text-white flex items-center justify-center text-[11px]">3</span>
+                <span>
+                  <span class="t-zh">赛事背书与渠道共建</span>
+                  <span class="t-en block text-[11px] font-medium text-navy-600">ICRCA &amp; Channels</span>
+                </span>
+              </div>
+              <ul class="space-y-1.5 text-slate-600 leading-relaxed">
+                <li><span class="t-zh">• 优先受邀参加 ICRCA 国际赛事与权威性能测评</span><span class="t-en block text-slate-500">• Priority invite to ICRCA competitions &amp; benchmarks</span></li>
+                <li><span class="t-zh">• 联合对接海外示范工地、区域租赁与售后网络</span><span class="t-en block text-slate-500">• Joint overseas pilot sites &amp; rental channels</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vendor Progress Bar -->
+      <div id="vendorProgressWrap" class="mb-5 bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-2">
+          <span>
+            <span class="t-zh">厂商表单填写进度</span>
+            <span class="t-en">Vendor Form Completion</span>
+          </span>
+          <span id="vendorProgressText" class="text-amber-700 font-bold">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="vendorProgressFill" class="h-full bg-amber-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Vendor Form -->
+      <form id="vendorForm" novalidate class="space-y-5">
+
+        <!-- VENDOR SECTION 01: Company Info -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+          <div class="flex items-start gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div class="w-8 h-8 rounded-lg bg-amber-600 text-white font-bold text-sm flex items-center justify-center shrink-0">01</div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-navy-800">
+                <span class="t-zh">企业基础与联络信息</span>
+                <span class="t-en block text-sm font-medium text-slate-500">Manufacturer &amp; Contact Information</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label for="vCompanyName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">企业全称</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Company Name</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <input type="text" id="vCompanyName" required
+                placeholder="例如：XX智能建造机器人科技有限公司 / XX Construction Robotics Co., Ltd."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition" />
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="vCompanyName">
+                <span class="t-zh">请填写企业名称</span><span class="t-en"> Please enter company name.</span>
+              </p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">企业类别</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Company Category</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <div id="vCategoryGroup" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2" role="radiogroup"></div>
+              <input type="hidden" id="vCategory" required />
+              <p class="err-msg hidden mt-1.5 text-xs text-red-600" data-for="vCategory">
+                <span class="t-zh">请选择企业类别</span><span class="t-en"> Please select a company category.</span>
+              </p>
+            </div>
+
+            <div>
+              <label for="vCity" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">总部所在省市</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Headquarters City</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <input type="text" id="vCity" required
+                placeholder="例如：上海 / 深圳 / 北京 / 杭州"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition" />
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="vCity">
+                <span class="t-zh">请填写总部所在城市</span><span class="t-en"> Please enter headquarters city.</span>
+              </p>
+            </div>
+
+            <div>
+              <label for="vWebsite" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">企业官网 / 产品手册链接</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Website / Brochure URL</span>
+              </label>
+              <input type="url" id="vWebsite"
+                placeholder="https://www.example.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition" />
+            </div>
+
+            <div>
+              <label for="vContactName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">联系人姓名与职位</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Contact Name &amp; Title</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <input type="text" id="vContactName" required
+                placeholder="例如：李伟 / 海外业务总监"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition" />
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="vContactName">
+                <span class="t-zh">请填写联系人姓名与职位</span><span class="t-en"> Please enter contact name &amp; title.</span>
+              </p>
+            </div>
+
+            <div>
+              <label for="vEmail" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">电子邮箱</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Business Email</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <input type="email" id="vEmail" required
+                placeholder="name@robotics.cn"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition" />
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="vEmail">
+                <span class="t-zh">请填写有效的电子邮箱</span><span class="t-en"> Please enter a valid email.</span>
+              </p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="vPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">手机号 / 微信号</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Mobile / WeChat</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <input type="text" id="vPhone" required
+                placeholder="+86 138 XXXX XXXX / 微信号"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition" />
+              <p class="err-msg hidden mt-1 text-xs text-red-600" data-for="vPhone">
+                <span class="t-zh">请填写联系电话或微信号</span><span class="t-en"> Please enter phone or WeChat.</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VENDOR SECTION 02: Recommended Products (Dynamic Multi-Product) -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-600 text-white font-bold text-sm flex items-center justify-center shrink-0">02</div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-navy-800">
+                  <span class="t-zh">推荐出海产品与技术能力</span>
+                  <span class="t-en block text-sm font-medium text-slate-500">Recommended Products &amp; Technical Capabilities</span>
+                </h2>
+              </div>
+            </div>
+            <button type="button" id="addProductBtn"
+              class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-xs font-semibold transition cursor-pointer">
+              + <span class="t-zh">添加更多推荐产品</span><span class="t-en"> Add Product</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Product Cards List -->
+          <div id="productListContainer" class="space-y-4 mb-5"></div>
+          <p class="err-msg hidden mb-4 text-xs text-red-600" data-for="vProducts">
+            <span class="t-zh">请至少完整填写一款推荐产品的名称与对应工序</span>
+            <span class="t-en"> Please provide at least one product name and process category.</span>
+          </p>
+
+          <!-- Certifications & Overseas Readiness -->
+          <div class="space-y-5 pt-2 border-t border-slate-100">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">已取得的国际认证（可多选）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Existing International Certifications</span>
+              </label>
+              <div id="vCertGroup" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">出海适配与交付能力（可多选）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Overseas Readiness &amp; Support Capabilities</span>
+              </label>
+              <div id="vReadinessGroup" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VENDOR SECTION 03: Target Markets & Cooperation Needs -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+          <div class="flex items-start gap-3 pb-4 mb-5 border-b border-slate-100">
+            <div class="w-8 h-8 rounded-lg bg-amber-600 text-white font-bold text-sm flex items-center justify-center shrink-0">03</div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-navy-800">
+                <span class="t-zh">出海目标市场与合作诉求</span>
+                <span class="t-en block text-sm font-medium text-slate-500">Target Markets &amp; Cooperation Requests</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">重点意向出海市场（可多选）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Target Overseas Markets (Multi-select)</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <div id="vMarketGroup" class="flex flex-wrap gap-2"></div>
+              <p class="err-msg hidden mt-1.5 text-xs text-red-600" data-for="vMarkets">
+                <span class="t-zh">请至少选择一个意向出海市场</span><span class="t-en"> Please select at least one target market.</span>
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">
+                <span class="t-zh">期望合作方式（可多选）</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Desired Cooperation Modes (Multi-select)</span>
+                <span class="text-red-600 ml-0.5">*</span>
+              </label>
+              <div id="vCoopGroup" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+              <p class="err-msg hidden mt-1.5 text-xs text-red-600" data-for="vCoops">
+                <span class="t-zh">请至少选择一种期望合作方式</span><span class="t-en"> Please select at least one cooperation mode.</span>
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="vPriceLead" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  <span class="t-zh">参考价格区间 / 标准交付周期</span>
+                  <span class="t-en font-normal text-slate-500 text-xs ml-1">Reference Price / Lead Time</span>
+                </label>
+                <input type="text" id="vPriceLead"
+                  placeholder="例如：FOB $35,000–$50,000 / 交期30天"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition" />
+              </div>
+
+              <div>
+                <label for="vOverseasCases" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  <span class="t-zh">代表性标杆项目案例（选填）</span>
+                  <span class="t-en font-normal text-slate-500 text-xs ml-1">Flagship Project References</span>
+                </label>
+                <input type="text" id="vOverseasCases"
+                  placeholder="例如：新加坡组屋项目 / 上海机场建设应用"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="vRemarks" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                <span class="t-zh">其他合作说明与支持需求</span>
+                <span class="t-en font-normal text-slate-500 text-xs ml-1">Additional Remarks &amp; Support Needs</span>
+              </label>
+              <textarea id="vRemarks" rows="3"
+                placeholder="例如：希望优先对接中东或新加坡总包商、寻求本地化售后代理或参与2026国际建筑机器人赛事..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 transition resize-y"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Vendor Submit Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+          <p class="text-xs text-slate-500 text-center sm:text-left">
+            <span class="t-zh">提交后将生成厂商产品推荐回执与一键发送入口，对接团队将在 5 个工作日内联系入库事宜。</span>
+            <span class="t-en block">Generates an instant vendor receipt &amp; email dispatch. Onboarding team replies within 5 business days.</span>
+          </p>
+          <button type="submit"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="t-zh">提交厂商合作与产品推荐</span>
+            <span class="t-en">Submit Products</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- UNIFIED SUBMISSION RECEIPT VIEW (For Both Tracks)         -->
+    <!-- ========================================================= -->
+    <section id="receiptSection" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">
+        <div class="bg-emerald-700 text-white px-5 py-6 sm:px-7">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <h2 id="receiptTitle" class="text-lg sm:text-xl font-bold">
+                <span class="t-zh">合作需求已生成回执</span>
+                <span class="t-en block text-sm font-medium text-emerald-100">Cooperation Receipt Generated</span>
+              </h2>
+              <p class="text-xs text-emerald-100 mt-0.5">
+                <span class="t-zh">回执编号：</span><span class="t-en">Ref ID: </span>
+                <span id="receiptId" class="font-mono font-bold text-white"></span>
+                <span class="mx-1.5">|</span>
+                <span id="receiptTime"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-5">
+          <!-- Important Dispatch Banner -->
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs sm:text-sm text-amber-900">
+            <div class="font-bold mb-1">
+              <span class="t-zh">下一步：发送至官方对接团队（5个工作日内反馈）</span>
+              <span class="t-en block text-xs font-semibold text-amber-800">Next Step: Dispatch to Official Matching Team (5-Business-Day SLA)</span>
+            </div>
+            <p class="text-xs text-amber-800 leading-relaxed">
+              <span class="t-zh">请点击下方“一键邮件发送”将结构化内容直接发送至官方联络邮箱（zhaozheyi@cabr-sh.com），或复制/下载回执发送给中方对接人员。</span>
+              <span class="t-en block mt-0.5">Click "Send via Email" below to dispatch directly to zhaozheyi@cabr-sh.com, or copy/download the receipt file.</span>
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <a id="mailtoBtn" href="#"
+              class="px-4 py-3 rounded-xl bg-navy-700 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm text-center flex items-center justify-center gap-2 shadow-sm transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>
+                <span class="t-zh">一键邮件发送</span>
+                <span class="t-en"> Send Email</span>
+              </span>
+            </a>
+
+            <button type="button" id="copySummaryBtn"
+              class="px-4 py-3 rounded-xl border border-navy-200 bg-navy-50 hover:bg-navy-100 text-navy-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>
+                <span class="t-zh">复制需求文本</span>
+                <span class="t-en"> Copy Text</span>
+              </span>
+            </button>
+
+            <button type="button" id="downloadReceiptBtn"
+              class="px-4 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>
+                <span class="t-zh">下载回执 (.txt)</span>
+                <span class="t-en"> Download .txt</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Structured Summary Card -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+            <h3 class="text-sm font-bold text-navy-800 mb-3 pb-2 border-b border-slate-200">
+              <span class="t-zh">已填报信息摘要</span>
+              <span class="t-en"> · Submitted Summary</span>
+            </h3>
+            <dl id="receiptDetails" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs sm:text-sm"></dl>
+          </div>
+
+          <!-- Unlocked Benefits Reminder (Dynamic per track) -->
+          <div class="rounded-xl border border-navy-100 bg-navy-50/50 p-4">
+            <h3 class="text-sm font-bold text-navy-800 mb-2">
+              <span class="t-zh">您已解锁首阶段专属权益</span>
+              <span class="t-en"> · Stage 1 Partner Benefits Unlocked</span>
+            </h3>
+            <ul id="receiptBenefitsList" class="space-y-1.5 text-xs text-slate-700"></ul>
+          </div>
+
+          <div class="flex flex-wrap justify-between gap-2 pt-2">
+            <button type="button" id="editFormBtn"
+              class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer">
+              ← <span class="t-zh">返回修改信息</span><span class="t-en"> Edit Submission</span>
+            </button>
+            <button type="button" id="newFormBtn"
+              class="px-4 py-2 rounded-lg text-xs font-semibold text-navy-700 hover:bg-navy-50 transition cursor-pointer">
+              + <span class="t-zh">返回首页 / 填报新需求</span><span class="t-en"> Back to Home / New</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Official Contact Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-4xl mx-auto px-4 py-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600">
+      <div class="border-l-2 border-navy-700 pl-3">
+        <div class="font-bold text-navy-800">
+          <span class="t-zh">建筑机器人超市 / 合作联络</span>
+          <span class="t-en"> · Marketplace &amp; Cooperation Contact</span>
+        </div>
+        <div class="mt-1 space-y-0.5">
+          <div><span class="t-zh">联系人：赵哲毅</span><span class="t-en"> Contact: Zhao Zheyi (CABR Tech Shanghai)</span></div>
+          <div><span class="t-zh">电话：</span><span class="t-en">Tel: </span><a href="tel:+8618616064850" class="text-navy-700 hover:underline font-medium">+86 186 1606 4850</a></div>
+          <div><span class="t-zh">邮箱：</span><span class="t-en">Email: </span><a href="mailto:zhaozheyi@cabr-sh.com" class="text-navy-700 hover:underline font-medium">zhaozheyi@cabr-sh.com</a></div>
+        </div>
+      </div>
+      <div class="border-l-2 border-amber-500 pl-3">
+        <div class="font-bold text-navy-800">
+          <span class="t-zh">国际建筑机器人赛事联盟（ICRCA）秘书处</span>
+          <span class="t-en"> · ICRCA Secretariat</span>
+        </div>
+        <div class="mt-1 space-y-0.5">
+          <div><span class="t-zh">邮箱：</span><span class="t-en">Email: </span><a href="mailto:ICRCA.RoboticsCompetition@gmail.com" class="text-navy-700 hover:underline font-medium">ICRCA.RoboticsCompetition@gmail.com</a></div>
+          <div>LinkedIn: <span class="font-medium text-slate-700">ICRCA RoboticsCompetition</span></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QR Code Generator Modal (For Report Insertion in Section 10.3) -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-navy-700 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm sm:text-base">
+            <span class="t-zh">生成第10.3节报告专属二维码</span>
+            <span class="t-en block text-xs font-normal text-slate-200">Generate QR Code for Section 10.3</span>
+          </h3>
+        </div>
+        <button type="button" id="closeQrBtn" class="w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center text-white cursor-pointer" aria-label="Close">
+          ✕
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label for="qrUrlInput" class="block text-xs font-semibold text-slate-700 mb-1">
+            <span class="t-zh">表单部署链接（粘贴您的线上网址）</span>
+            <span class="t-en block font-normal text-slate-500">Hosted Form URL (paste your live deployment URL)</span>
+          </label>
+          <div class="flex gap-2">
+            <input type="url" id="qrUrlInput"
+              value="https://robot-marketplace.cabr-sh.com/global-cooperation"
+              class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600" />
+            <button type="button" id="refreshQrBtn" class="px-3 py-2 rounded-lg bg-navy-700 hover:bg-navy-800 text-white text-xs font-medium cursor-pointer shrink-0">
+              <span class="t-zh">更新</span><span class="t-en"> Update</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- QR Target Track Preset -->
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <button type="button" data-qr-mode="both" class="qr-mode-btn px-2.5 py-1 rounded-md bg-navy-700 text-white font-semibold cursor-pointer">
+            <span class="t-zh">双通道统一入口</span><span class="t-en"> Dual Portal</span>
+          </button>
+          <button type="button" data-qr-mode="demand" class="qr-mode-btn px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium cursor-pointer">
+            <span class="t-zh">直达海外需求</span><span class="t-en"> Demand Only</span>
+          </button>
+          <button type="button" data-qr-mode="vendor" class="qr-mode-btn px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium cursor-pointer">
+            <span class="t-zh">直达中国厂商</span><span class="t-en"> Vendor Only</span>
+          </button>
+        </div>
+
+        <!-- QR Canvas Preview -->
+        <div class="flex flex-col items-center justify-center bg-slate-50 rounded-xl border border-slate-200 p-4">
+          <canvas id="qrCanvas" width="280" height="336" class="rounded-lg shadow-xs bg-white max-w-full"></canvas>
+          <p class="mt-2 text-[11px] text-slate-500 text-center">
+            <span class="t-zh">提示：请先将本 HTML 文件发布至公网（如公司官网、静态托管等），粘贴真实公网链接点击“更新”后再扫码或下载插入报告。</span>
+            <span class="t-en block">Download high-res PNG ready to insert into Section 10.3 of the report</span>
+          </p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" id="downloadQrBtn"
+            class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+            <span class="t-zh">下载二维码图片 (.png)</span>
+            <span class="t-en"> Download QR (.png)</span>
+          </button>
+          <button type="button" id="closeQrBtn2"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer">
+            <span class="t-zh">关闭</span><span class="t-en"> Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // OPTION DATA (Track 1: Overseas Demand)
+      // =========================================================
+      const ORG_TYPES = [
+        { id: 'epc', zh: '海外工程总包商 (EPC)', en: 'General Contractor (EPC)' },
+        { id: 'dev', zh: '开发商 / 项目业主', en: 'Developer / Project Owner' },
+        { id: 'sub', zh: '专业分包商', en: 'Specialty Subcontractor' },
+        { id: 'dist', zh: '设备代理商与租赁商', en: 'Distributor & Rental Partner' },
+        { id: 'assoc', zh: '行业协会与科研院校', en: 'Association & Research Inst.' },
+        { id: 'other', zh: '其他海外机构', en: 'Other Overseas Organization' }
+      ];
+
+      const PROJECT_TYPES = [
+        { id: 'res', zh: '住宅建筑', en: 'Residential' },
+        { id: 'pub', zh: '公共建筑', en: 'Public Building' },
+        { id: 'ind', zh: '工业厂房', en: 'Industrial Plant' },
+        { id: 'infra', zh: '基础设施', en: 'Infrastructure' },
+        { id: 'dc', zh: '数据中心', en: 'Data Center' },
+        { id: 'precast', zh: '预制构件厂', en: 'Precast Plant' },
+        { id: 'reno', zh: '既有改造', en: 'Renovation' }
+      ];
+
+      const PROCESSES = [
+        { id: 'layout', zh: '放线测量', en: 'Layout & Survey' },
+        { id: 'floor', zh: '地坪整平与研磨', en: 'Floor Screeding & Grinding' },
+        { id: 'wall', zh: '墙面抹灰与喷涂', en: 'Plastering & Painting' },
+        { id: 'masonry', zh: '砌筑与地砖铺贴', en: 'Masonry & Tiling' },
+        { id: 'rebar', zh: '钢筋绑扎', en: 'Rebar Tying' },
+        { id: 'weld', zh: '钢构焊接与高空打孔', en: 'Welding & Overhead Drilling' },
+        { id: '3dp', zh: '建筑3D打印', en: 'Construction 3D Printing' },
+        { id: 'inspect', zh: '实测实量与安全巡检', en: 'Inspection & Safety Patrol' },
+        { id: 'solar', zh: '光伏打桩与清扫', en: 'Solar Piling & Cleaning' }
+      ];
+
+      const COOP_MODES = [
+        { id: 'buy', zh: '直接采购', en: 'Direct Purchase' },
+        { id: 'rent', zh: '设备租赁', en: 'Equipment Rental' },
+        { id: 'raas', zh: 'RaaS 按方/按时结算', en: 'RaaS (Pay-per-m²/Hr)' },
+        { id: 'pilot', zh: '联合试点 / 示范工地', en: 'Joint Pilot / Demo Site' },
+        { id: 'dist', zh: '区域代理 / 本地合资', en: 'Regional Distributor / JV' },
+        { id: 'train', zh: '售后维保与培训合作', en: 'After-sales & Training' }
+      ];
+
+      const COMPLIANCE_LIST = [
+        { id: 'ce', zh: 'CE / UKCA (欧洲/英国)', en: 'CE / UKCA' },
+        { id: 'fcc', zh: 'FCC / UL / ANSI R15.06 (北美)', en: 'FCC / UL / R15.06' },
+        { id: 'saso', zh: 'SASO / SABER (沙特/海湾)', en: 'SASO / SABER' },
+        { id: 'sni', zh: 'SNI / TKDN (印尼)', en: 'SNI / TKDN' },
+        { id: 'eac', zh: 'EAC (俄罗斯/欧亚)', en: 'EAC' },
+        { id: 'kcs', zh: 'KCs / KS (韩国)', en: 'KCs / KS' },
+        { id: 'rcm', zh: 'AS/NZS / RCM (澳新)', en: 'AS/NZS / RCM' },
+        { id: 'csa', zh: 'CSA / cUL (加拿大)', en: 'CSA / cUL' },
+        { id: 'bca', zh: 'BCA / CITF 资助项目', en: 'BCA / CITF Grant' },
+        { id: 'tbd', zh: '其他 / 待确认', en: 'Other / TBD' }
+      ];
+
+      // =========================================================
+      // OPTION DATA (Track 2: Chinese Manufacturers)
+      // =========================================================
+      const VENDOR_CATEGORIES = [
+        { id: 'oem', zh: '建筑机器人整机厂商', en: 'Construction Robot OEM' },
+        { id: 'sw', zh: '智能建造软件与BIM厂商', en: 'Smart Construction Software / BIM' },
+        { id: 'parts', zh: '核心零部件与耗材商', en: 'Core Parts & Consumables' },
+        { id: 'si', zh: '系统集成与工程方案商', en: 'System Integrator / EPC Tech' },
+        { id: 'rd', zh: '高校及科研院所孵化团队', en: 'Research Institute Spin-off' }
+      ];
+
+      const VENDOR_CERTS = [
+        { id: 'ce', zh: 'CE / UKCA', en: 'EU / UK' },
+        { id: 'ul', zh: 'FCC / UL / R15.06', en: 'North America' },
+        { id: 'saso', zh: 'SASO / SABER', en: 'Saudi / GCC' },
+        { id: 'eac', zh: 'EAC', en: 'Russia / EAEU' },
+        { id: 'kcs', zh: 'KCs / KS', en: 'South Korea' },
+        { id: 'rcm', zh: 'AS/NZS / RCM', en: 'ANZ' },
+        { id: 'iso', zh: 'ISO 9001 / 13482', en: 'ISO Standards' },
+        { id: 'none', zh: '暂无国际认证（需协助）', en: 'Need Support' }
+      ];
+
+      const VENDOR_READINESS = [
+        { id: 'en_ui', zh: '英文操作界面', en: 'English UI' },
+        { id: 'power', zh: '多电压适配 (110V–240V)', en: 'Multi-Voltage' },
+        { id: 'ota', zh: '远程运维 / OTA诊断', en: 'Remote O&M' },
+        { id: 'cases', zh: '已有海外交付案例', en: 'Overseas Cases' },
+        { id: 'docs', zh: '英文手册与培训视频', en: 'English Manuals' },
+        { id: 'spares', zh: '可提供备件包与远程培训', en: 'Spares & Training' }
+      ];
+
+      const VENDOR_MARKETS = [
+        { id: 'gcc', zh: '沙特与中东海湾 (GCC)', en: 'Middle East & GCC' },
+        { id: 'asean', zh: '新加坡与东盟 (ASEAN)', en: 'Singapore & ASEAN' },
+        { id: 'eu_us', zh: '欧洲与北美市场', en: 'Europe & North America' },
+        { id: 'ea', zh: '中国香港与日韩', en: 'Hong Kong, JP & KR' },
+        { id: 'anz', zh: '澳大利亚、新西兰与加拿大', en: 'ANZ & Canada' },
+        { id: 'cis', zh: '俄罗斯与中亚', en: 'Russia & Central Asia' },
+        { id: 'latam', zh: '拉美、印度与新兴市场', en: 'LATAM, India & Emerging' }
+      ];
+
+      const VENDOR_COOPS = [
+        { id: 'mkt', zh: '入驻“建筑机器人超市平台”', en: 'List on Robot Marketplace' },
+        { id: 'epc', zh: '对接海外EPC总包与项目方', en: 'Match Overseas EPC & Owners' },
+        { id: 'agent', zh: '招募海外区域代理/租赁商', en: 'Recruit Overseas Distributors' },
+        { id: 'pilot', zh: '参与海外示范工地联合试点', en: 'Join Overseas Demo Pilots' },
+        { id: 'cert', zh: '海外合规认证与标准辅导', en: 'Certification & Compliance' },
+        { id: 'icrca', zh: '参加 ICRCA 国际赛事与测评', en: 'Join ICRCA Competition' }
+      ];
+
+      const STORAGE_KEY_DEMAND = 'cabr_global_coop_draft_v1';
+      const STORAGE_KEY_VENDOR = 'cabr_vendor_coop_draft_v1';
+
+      let currentLang = 'bi';
+      let activeTrack = null; // null = selector, 'demand', 'vendor'
+      let qrMode = 'both';
+      let lastSubmission = null;
+      let productCounter = 0;
+
+      const demandState = {
+        orgType: '',
+        projectTypes: new Set(),
+        processes: new Set(),
+        coopModes: new Set(),
+        compliance: new Set()
+      };
+
+      const vendorState = {
+        category: '',
+        certs: new Set(),
+        readiness: new Set(),
+        markets: new Set(),
+        coops: new Set(),
+        products: []
+      };
+
+      // =========================================================
+      // TOAST HELPER
+      // =========================================================
+      let toastTimer = null;
+      function showToast(zhMsg, enMsg) {
+        const el = document.getElementById('toast');
+        if (currentLang === 'en') el.textContent = enMsg;
+        else if (currentLang === 'zh') el.textContent = zhMsg;
+        else el.textContent = zhMsg + ' / ' + enMsg;
+        el.classList.remove('hidden');
+        el.classList.add('toast-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          el.classList.remove('toast-show');
+        }, 2800);
+      }
+
+      // =========================================================
+      // TRACK NAVIGATION
+      // =========================================================
+      function switchTrack(track) {
+        activeTrack = track;
+        const selector = document.getElementById('trackSelectorView');
+        const trackBar = document.getElementById('activeTrackBar');
+        const demandWrap = document.getElementById('demandTrackContainer');
+        const vendorWrap = document.getElementById('vendorTrackContainer');
+        const receipt = document.getElementById('receiptSection');
+        const tabDemand = document.getElementById('tabDemandBtn');
+        const tabVendor = document.getElementById('tabVendorBtn');
+
+        receipt.classList.add('hidden');
+
+        if (!track) {
+          selector.classList.remove('hidden');
+          trackBar.classList.add('hidden');
+          demandWrap.classList.add('hidden');
+          vendorWrap.classList.add('hidden');
+        } else {
+          selector.classList.add('hidden');
+          trackBar.classList.remove('hidden');
+          demandWrap.classList.toggle('hidden', track !== 'demand');
+          vendorWrap.classList.toggle('hidden', track !== 'vendor');
+
+          // Update active tab styles
+          if (track === 'demand') {
+            tabDemand.className = 'px-3 py-1.5 rounded-lg bg-navy-700 text-white shadow-xs transition cursor-pointer';
+            tabVendor.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-800 transition cursor-pointer';
+          } else {
+            tabDemand.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-800 transition cursor-pointer';
+            tabVendor.className = 'px-3 py-1.5 rounded-lg bg-amber-600 text-white shadow-xs transition cursor-pointer';
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================
+      // CHIP RENDERERS
+      // =========================================================
+      function renderSingleChips(containerId, items, stateObj, stateKey, hiddenInputId, errorKey, extraClass, onChange) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        items.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.value = item.id;
+          btn.className = 'chip-btn ' + (extraClass || '') + ' text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer';
+          btn.innerHTML =
+            '<div class="text-xs sm:text-sm font-semibold leading-snug t-zh">' + item.zh + '</div>' +
+            '<div class="text-[11px] chip-sub text-slate-500 leading-snug t-en">' + item.en + '</div>';
+          btn.addEventListener('click', () => {
+            stateObj[stateKey] = item.id;
+            document.getElementById(hiddenInputId).value = item.id;
+            container.querySelectorAll('.chip-btn').forEach(b => {
+              b.classList.toggle('selected', b.dataset.value === item.id);
+            });
+            hideError(errorKey);
+            onChange();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderMultiChips(containerId, items, stateObj, setKey, compact, errorKey, extraClass, onChange) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        items.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.value = item.id;
+          btn.className = compact
+            ? 'chip-btn ' + (extraClass || '') + ' px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-medium cursor-pointer'
+            : 'chip-btn ' + (extraClass || '') + ' text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 cursor-pointer';
+          btn.innerHTML = compact
+            ? '<span class="t-zh">' + item.zh + '</span><span class="t-en ml-1 chip-sub text-slate-500">' + item.en + '</span>'
+            : '<div class="text-xs sm:text-sm font-semibold leading-snug t-zh">' + item.zh + '</div>' +
+              '<div class="text-[11px] chip-sub text-slate-500 leading-snug t-en">' + item.en + '</div>';
+          btn.addEventListener('click', () => {
+            if (stateObj[setKey].has(item.id)) {
+              stateObj[setKey].delete(item.id);
+              btn.classList.remove('selected');
+            } else {
+              stateObj[setKey].add(item.id);
+              btn.classList.add('selected');
+            }
+            if (errorKey) hideError(errorKey);
+            onChange();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // =========================================================
+      // DYNAMIC PRODUCT CARDS (Track 2)
+      // =========================================================
+      function createProductCard(prodData) {
+        productCounter += 1;
+        const cardId = 'prod-' + productCounter;
+        const p = prodData || { name: '', process: '', specs: '', stage: '已规模化商用 / Mass Commercialized' };
+
+        const card = document.createElement('div');
+        card.className = 'product-card rounded-xl border border-amber-200/80 bg-amber-50/30 p-4 space-y-3';
+        card.dataset.cardId = cardId;
+
+        const processOptions = PROCESSES.map(pr =>
+          '<option value="' + pr.zh + ' / ' + pr.en + '"' + (p.process === (pr.zh + ' / ' + pr.en) ? ' selected' : '') + '>' + pr.zh + ' / ' + pr.en + '</option>'
+        ).join('') +
+          '<option value="通用底盘与智能装备 / General Platform & Equipment"' + (p.process === '通用底盘与智能装备 / General Platform & Equipment' ? ' selected' : '') + '>通用底盘与智能装备 / General Platform &amp; Equipment</option>' +
+          '<option value="其他施工工序 / Other Process"' + (p.process === '其他施工工序 / Other Process' ? ' selected' : '') + '>其他施工工序 / Other Process</option>';
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between">' +
+            '<span class="text-xs font-bold text-amber-900 product-card-index"></span>' +
+            '<button type="button" class="remove-prod-btn text-xs text-slate-500 hover:text-red-600 font-medium cursor-pointer">' +
+              '<span class="t-zh">移除</span><span class="t-en"> Remove</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+            '<div>' +
+              '<label class="block text-xs font-semibold text-slate-700 mb-1">' +
+                '<span class="t-zh">产品名称与型号</span><span class="t-en font-normal text-slate-500 ml-1">Product Name &amp; Model</span><span class="text-red-600 ml-0.5">*</span>' +
+              '</label>' +
+              '<input type="text" class="prod-name w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600" placeholder="例如：智能地坪抹平机器人 XR-200" />' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-xs font-semibold text-slate-700 mb-1">' +
+                '<span class="t-zh">对应施工工序类别</span><span class="t-en font-normal text-slate-500 ml-1">Process Category</span><span class="text-red-600 ml-0.5">*</span>' +
+              '</label>' +
+              '<select class="prod-process w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600">' +
+                '<option value="">-- 请选择工序 / Select Process --</option>' +
+                processOptions +
+              '</select>' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-xs font-semibold text-slate-700 mb-1">' +
+                '<span class="t-zh">核心性能指标与效率优势</span><span class="t-en font-normal text-slate-500 ml-1">Key Specs &amp; Productivity</span>' +
+              '</label>' +
+              '<input type="text" class="prod-specs w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600" placeholder="例如：效率 180 m²/h、平整度 ≤3mm、续航 8h" />' +
+            '</div>' +
+            '<div>' +
+              '<label class="block text-xs font-semibold text-slate-700 mb-1">' +
+                '<span class="t-zh">商业化成熟度</span><span class="t-en font-normal text-slate-500 ml-1">Commercial Stage</span>' +
+              '</label>' +
+              '<select class="prod-stage w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-600">' +
+                '<option value="已规模化商用 / Mass Commercialized">已规模化商用 / Mass Commercialized</option>' +
+                '<option value="小批量工地验证 / Pilot Verified">小批量工地验证 / Pilot Verified</option>' +
+                '<option value="样机测试阶段 / Prototype Stage">样机测试阶段 / Prototype Stage</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>';
+
+        card.querySelector('.prod-name').value = p.name || '';
+        if (p.process) card.querySelector('.prod-process').value = p.process;
+        card.querySelector('.prod-specs').value = p.specs || '';
+        if (p.stage) card.querySelector('.prod-stage').value = p.stage;
+
+        card.querySelectorAll('input, select').forEach(el => {
+          el.addEventListener('input', () => {
+            hideError('vProducts');
+            saveVendorDraft();
+            updateVendorProgress();
+          });
+          el.addEventListener('change', () => {
+            hideError('vProducts');
+            saveVendorDraft();
+            updateVendorProgress();
+          });
+        });
+
+        card.querySelector('.remove-prod-btn').addEventListener('click', () => {
+          const allCards = document.querySelectorAll('#productListContainer .product-card');
+          if (allCards.length <= 1) {
+            showToast('至少保留一款推荐产品', 'Keep at least one product');
+            return;
+          }
+          card.remove();
+          reindexProductCards();
+          saveVendorDraft();
+          updateVendorProgress();
+        });
+
+        document.getElementById('productListContainer').appendChild(card);
+        reindexProductCards();
+      }
+
+      function reindexProductCards() {
+        const cards = document.querySelectorAll('#productListContainer .product-card');
+        cards.forEach((c, idx) => {
+          const label = c.querySelector('.product-card-index');
+          label.innerHTML = '<span class="t-zh">推荐产品 #' + (idx + 1) + '</span><span class="t-en"> Recommended Product #' + (idx + 1) + '</span>';
+          const rmBtn = c.querySelector('.remove-prod-btn');
+          rmBtn.classList.toggle('hidden', cards.length <= 1);
+        });
+      }
+
+      function collectProducts() {
+        const list = [];
+        document.querySelectorAll('#productListContainer .product-card').forEach(c => {
+          list.push({
+            name: c.querySelector('.prod-name').value.trim(),
+            process: c.querySelector('.prod-process').value,
+            specs: c.querySelector('.prod-specs').value.trim(),
+            stage: c.querySelector('.prod-stage').value
+          });
+        });
+        return list;
+      }
+
+      // =========================================================
+      // SYNC UI & PROGRESS
+      // =========================================================
+      function syncDemandChipUI() {
+        document.querySelectorAll('#orgTypeGroup .chip-btn').forEach(b => {
+          b.classList.toggle('selected', b.dataset.value === demandState.orgType);
+        });
+        document.getElementById('orgType').value = demandState.orgType;
+        [
+          ['#projectTypeGroup', demandState.projectTypes],
+          ['#processGroup', demandState.processes],
+          ['#coopModeGroup', demandState.coopModes],
+          ['#complianceGroup', demandState.compliance]
+        ].forEach(([sel, set]) => {
+          document.querySelectorAll(sel + ' .chip-btn').forEach(b => {
+            b.classList.toggle('selected', set.has(b.dataset.value));
+          });
+        });
+      }
+
+      function syncVendorChipUI() {
+        document.querySelectorAll('#vCategoryGroup .chip-btn').forEach(b => {
+          b.classList.toggle('selected', b.dataset.value === vendorState.category);
+        });
+        document.getElementById('vCategory').value = vendorState.category;
+        [
+          ['#vCertGroup', vendorState.certs],
+          ['#vReadinessGroup', vendorState.readiness],
+          ['#vMarketGroup', vendorState.markets],
+          ['#vCoopGroup', vendorState.coops]
+        ].forEach(([sel, set]) => {
+          document.querySelectorAll(sel + ' .chip-btn').forEach(b => {
+            b.classList.toggle('selected', set.has(b.dataset.value));
+          });
+        });
+      }
+
+      function updateProgress() {
+        const checks = [
+          document.getElementById('orgName').value.trim().length > 0,
+          demandState.orgType !== '',
+          document.getElementById('country').value !== '',
+          document.getElementById('contactName').value.trim().length > 0,
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim()),
+          demandState.processes.size > 0,
+          demandState.coopModes.size > 0
+        ];
+        const pct = Math.round((checks.filter(Boolean).length / checks.length) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = pct + '%';
+      }
+
+      function updateVendorProgress() {
+        const prods = collectProducts();
+        const hasValidProd = prods.some(p => p.name && p.process);
+        const checks = [
+          document.getElementById('vCompanyName').value.trim().length > 0,
+          vendorState.category !== '',
+          document.getElementById('vCity').value.trim().length > 0,
+          document.getElementById('vContactName').value.trim().length > 0,
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('vEmail').value.trim()),
+          document.getElementById('vPhone').value.trim().length > 0,
+          hasValidProd,
+          vendorState.markets.size > 0,
+          vendorState.coops.size > 0
+        ];
+        const pct = Math.round((checks.filter(Boolean).length / checks.length) * 100);
+        document.getElementById('vendorProgressFill').style.width = pct + '%';
+        document.getElementById('vendorProgressText').textContent = pct + '%';
+      }
+
+      // =========================================================
+      // DRAFT PERSISTENCE (Wrapped in try/catch)
+      // =========================================================
+      function saveDraft() {
+        try {
+          const payload = {
+            orgName: document.getElementById('orgName').value,
+            orgType: demandState.orgType,
+            country: document.getElementById('country').value,
+            contactName: document.getElementById('contactName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            projectTypes: Array.from(demandState.projectTypes),
+            processes: Array.from(demandState.processes),
+            timeline: document.getElementById('timeline').value,
+            workload: document.getElementById('workload').value,
+            techNotes: document.getElementById('techNotes').value,
+            coopModes: Array.from(demandState.coopModes),
+            budget: document.getElementById('budget').value,
+            compliance: Array.from(demandState.compliance),
+            joinMarketplace: document.getElementById('joinMarketplace').checked,
+            joinIcrca: document.getElementById('joinIcrca').checked
+          };
+          localStorage.setItem(STORAGE_KEY_DEMAND, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_DEMAND);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          if (d.orgName) document.getElementById('orgName').value = d.orgName;
+          if (d.orgType) demandState.orgType = d.orgType;
+          if (d.country) document.getElementById('country').value = d.country;
+          if (d.contactName) document.getElementById('contactName').value = d.contactName;
+          if (d.email) document.getElementById('email').value = d.email;
+          if (d.phone) document.getElementById('phone').value = d.phone;
+          if (Array.isArray(d.projectTypes)) demandState.projectTypes = new Set(d.projectTypes);
+          if (Array.isArray(d.processes)) demandState.processes = new Set(d.processes);
+          if (d.timeline) document.getElementById('timeline').value = d.timeline;
+          if (d.workload) document.getElementById('workload').value = d.workload;
+          if (d.techNotes) document.getElementById('techNotes').value = d.techNotes;
+          if (Array.isArray(d.coopModes)) demandState.coopModes = new Set(d.coopModes);
+          if (d.budget) document.getElementById('budget').value = d.budget;
+          if (Array.isArray(d.compliance)) demandState.compliance = new Set(d.compliance);
+          document.getElementById('joinMarketplace').checked = Boolean(d.joinMarketplace);
+          document.getElementById('joinIcrca').checked = Boolean(d.joinIcrca);
+          syncDemandChipUI();
+        } catch (e) {}
+      }
+
+      function saveVendorDraft() {
+        try {
+          const payload = {
+            companyName: document.getElementById('vCompanyName').value,
+            category: vendorState.category,
+            city: document.getElementById('vCity').value,
+            website: document.getElementById('vWebsite').value,
+            contactName: document.getElementById('vContactName').value,
+            email: document.getElementById('vEmail').value,
+            phone: document.getElementById('vPhone').value,
+            products: collectProducts(),
+            certs: Array.from(vendorState.certs),
+            readiness: Array.from(vendorState.readiness),
+            markets: Array.from(vendorState.markets),
+            coops: Array.from(vendorState.coops),
+            priceLead: document.getElementById('vPriceLead').value,
+            overseasCases: document.getElementById('vOverseasCases').value,
+            remarks: document.getElementById('vRemarks').value
+          };
+          localStorage.setItem(STORAGE_KEY_VENDOR, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function loadVendorDraft() {
+        let loadedProducts = false;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_VENDOR);
+          if (raw) {
+            const d = JSON.parse(raw);
+            if (d.companyName) document.getElementById('vCompanyName').value = d.companyName;
+            if (d.category) vendorState.category = d.category;
+            if (d.city) document.getElementById('vCity').value = d.city;
+            if (d.website) document.getElementById('vWebsite').value = d.website;
+            if (d.contactName) document.getElementById('vContactName').value = d.contactName;
+            if (d.email) document.getElementById('vEmail').value = d.email;
+            if (d.phone) document.getElementById('vPhone').value = d.phone;
+            if (Array.isArray(d.certs)) vendorState.certs = new Set(d.certs);
+            if (Array.isArray(d.readiness)) vendorState.readiness = new Set(d.readiness);
+            if (Array.isArray(d.markets)) vendorState.markets = new Set(d.markets);
+            if (Array.isArray(d.coops)) vendorState.coops = new Set(d.coops);
+            if (d.priceLead) document.getElementById('vPriceLead').value = d.priceLead;
+            if (d.overseasCases) document.getElementById('vOverseasCases').value = d.overseasCases;
+            if (d.remarks) document.getElementById('vRemarks').value = d.remarks;
+            if (Array.isArray(d.products) && d.products.length > 0) {
+              document.getElementById('productListContainer').innerHTML = '';
+              d.products.forEach(p => createProductCard(p));
+              loadedProducts = true;
+            }
+            syncVendorChipUI();
+          }
+        } catch (e) {}
+        if (!loadedProducts) {
+          document.getElementById('productListContainer').innerHTML = '';
+          createProductCard();
+        }
+      }
+
+      // =========================================================
+      // VALIDATION & FORMATTING HELPERS
+      // =========================================================
+      function showError(key, inputId) {
+        const msg = document.querySelector('.err-msg[data-for="' + key + '"]');
+        if (msg) msg.classList.remove('hidden');
+        if (inputId) {
+          const el = document.getElementById(inputId);
+          if (el) el.classList.add('field-error');
+        }
+      }
+
+      function hideError(key, inputId) {
+        const msg = document.querySelector('.err-msg[data-for="' + key + '"]');
+        if (msg) msg.classList.add('hidden');
+        if (inputId) {
+          const el = document.getElementById(inputId);
+          if (el) el.classList.remove('field-error');
+        }
+      }
+
+      function formatLabels(ids, list) {
+        if (!ids || ids.length === 0) return '未填写 / N/A';
+        return ids.map(id => {
+          const found = list.find(x => x.id === id);
+          return found ? found.zh + ' (' + found.en + ')' : id;
+        }).join('；');
+      }
+
+      function formatSingleLabel(id, list) {
+        const found = list.find(x => x.id === id);
+        return found ? found.zh + ' (' + found.en + ')' : '未填写 / N/A';
+      }
+
+      // =========================================================
+      // RECEIPT RENDERING (Unified for Track 1 & Track 2)
+      // =========================================================
+      function renderReceipt(submission) {
+        lastSubmission = submission;
+        document.getElementById('receiptId').textContent = submission.refId;
+        document.getElementById('receiptTime').textContent = submission.timestamp;
+
+        const titleEl = document.getElementById('receiptTitle');
+        if (submission.track === 'vendor') {
+          titleEl.innerHTML =
+            '<span class="t-zh">中国厂商合作与产品推荐回执已生成</span>' +
+            '<span class="t-en block text-sm font-medium text-emerald-100">Manufacturer &amp; Product Submission Receipt Generated</span>';
+        } else {
+          titleEl.innerHTML =
+            '<span class="t-zh">海外合作需求回执已生成</span>' +
+            '<span class="t-en block text-sm font-medium text-emerald-100">Overseas Cooperation Demand Receipt Generated</span>';
+        }
+
+        const dl = document.getElementById('receiptDetails');
+        dl.innerHTML = '';
+        submission.rows.forEach(([k, v, fullWidth]) => {
+          const wrap = document.createElement('div');
+          if (fullWidth) wrap.className = 'sm:col-span-2';
+          wrap.innerHTML =
+            '<dt class="text-[11px] font-semibold text-slate-500">' + k + '</dt>' +
+            '<dd class="text-slate-800 font-medium mt-0.5 break-words whitespace-pre-wrap"></dd>';
+          wrap.querySelector('dd').textContent = v;
+          dl.appendChild(wrap);
+        });
+
+        const benefitsUl = document.getElementById('receiptBenefitsList');
+        if (submission.track === 'vendor') {
+          benefitsUl.innerHTML =
+            '<li>✓ <span class="t-zh">推荐产品免费纳入“建筑机器人超市平台”出海产品推荐库</span><span class="t-en"> Free listing in Construction Robot Marketplace export catalog</span></li>' +
+            '<li>✓ <span class="t-zh">优先对接经核验的海外 EPC 总包商、开发商及区域代理商需求</span><span class="t-en"> Priority matching with verified overseas EPC &amp; distributor leads</span></li>' +
+            '<li>✓ <span class="t-zh">优先受邀参与 ICRCA 国际赛事性能测评及 23 国合规准入辅导</span><span class="t-en"> Priority invite to ICRCA benchmarking &amp; 23-market compliance advisory</span></li>';
+        } else {
+          benefitsUl.innerHTML =
+            '<li>✓ <span class="t-zh">《定制化建筑机器人选型与投资回报（ROI）初步评估报告》</span><span class="t-en"> Tailored Robot Selection &amp; ROI Assessment Report</span></li>' +
+            '<li>✓ <span class="t-zh">经核验的中国头部建筑机器人厂商及适配机型推荐清单</span><span class="t-en"> Verified Shortlist of Leading Chinese Robotics Manufacturers</span></li>' +
+            '<li>✓ <span class="t-zh">《机器人出海报告》核心章节英文摘要及区域合规动态简报</span><span class="t-en"> English Executive Summary &amp; Regional Compliance Brief</span></li>';
+        }
+
+        const subject = encodeURIComponent(submission.emailSubject);
+        const body = encodeURIComponent(submission.plainText);
+        const ccParam = submission.ccIcrca ? '&cc=ICRCA.RoboticsCompetition@gmail.com' : '';
+        document.getElementById('mailtoBtn').href = 'mailto:zhaozheyi@cabr-sh.com?subject=' + subject + ccParam + '&body=' + body;
+
+        document.getElementById('demandTrackContainer').classList.add('hidden');
+        document.getElementById('vendorTrackContainer').classList.add('hidden');
+        document.getElementById('activeTrackBar').classList.add('hidden');
+        document.getElementById('receiptSection').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =========================================================
+      // QR CODE CANVAS GENERATOR
+      // =========================================================
+      function getEffectiveQrUrl() {
+        const base = document.getElementById('qrUrlInput').value.trim() || 'https://robot-marketplace.cabr-sh.com/global-cooperation';
+        const cleanBase = base.split('?')[0];
+        if (qrMode === 'demand') return cleanBase + '?track=demand';
+        if (qrMode === 'vendor') return cleanBase + '?track=vendor';
+        return cleanBase;
+      }
+
+      function renderQrCanvas() {
+        const url = getEffectiveQrUrl();
+        const canvas = document.getElementById('qrCanvas');
+        const ctx = canvas.getContext('2d');
+        // 2x HiDPI canvas for crisp scanning and high-res PNG export
+        const W = 560;
+        const H = 680;
+        canvas.width = W;
+        canvas.height = H;
+        canvas.style.width = '280px';
+        canvas.style.height = '340px';
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top bar
+        ctx.fillStyle = qrMode === 'vendor' ? '#B45309' : '#1B365D';
+        ctx.fillRect(0, 0, W, 92);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.textAlign = 'center';
+
+        const topZh = qrMode === 'vendor'
+          ? '中国建筑机器人厂商出海入口'
+          : (qrMode === 'demand' ? '建筑机器人海外合作需求入口' : '建筑机器人全球合作双通道入口');
+        const topEn = qrMode === 'vendor'
+          ? 'Chinese Manufacturer & Product Portal'
+          : (qrMode === 'demand' ? 'Overseas Demand Submission Portal' : 'Global Demand & Manufacturer Portal');
+
+        ctx.fillText(topZh, W / 2, 42);
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = '20px sans-serif';
+        ctx.fillText(topEn, W / 2, 74);
+
+        const areaSize = 440;
+        const areaTop = 108;
+
+        if (typeof window.qrcode === 'function') {
+          try {
+            const qr = window.qrcode(0, 'M');
+            qr.addData(url);
+            qr.make();
+            const count = qr.getModuleCount();
+            // Guarantee standard 4-module white quiet zone on all sides & integer pixel size
+            const quiet = 4;
+            const totalModules = count + quiet * 2;
+            const cell = Math.max(2, Math.floor(areaSize / totalModules));
+            const actualSize = cell * count;
+            const qrX = Math.floor((W - actualSize) / 2);
+            const qrY = Math.floor(areaTop + (areaSize - actualSize) / 2);
+
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < count; r++) {
+              for (let c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) {
+                  ctx.fillRect(qrX + c * cell, qrY + r * cell, cell, cell);
+                }
+              }
+            }
+          } catch (e) {
+            drawFallbackQr(ctx, 80, 130, 400);
+          }
+        } else {
+          drawFallbackQr(ctx, 80, 130, 400);
+        }
+
+        ctx.fillStyle = '#1B365D';
+        ctx.font = 'bold 24px sans-serif';
+        ctx.fillText('扫码填报合作 / 推荐产品 · Scan', W / 2, 588);
+        ctx.fillStyle = '#64748B';
+        ctx.font = '18px sans-serif';
+        ctx.fillText(url.replace(/^https?:\/\//, '').slice(0, 44), W / 2, 622);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '16px sans-serif';
+        ctx.fillText('《机器人出海报告》第10.3节官方联络通道', W / 2, 654);
+      }
+
+      function drawFallbackQr(ctx, x, y, size) {
+        ctx.strokeStyle = '#1B365D';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, size, size);
+        ctx.fillStyle = '#64748B';
+        ctx.font = '11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('QR Preview (Offline Mode)', x + size / 2, y + size / 2);
+      }
+
+      // =========================================================
+      // CLIPBOARD COPY WITH FALLBACK
+      // =========================================================
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('已复制结构化文本', 'Summary copied');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('已复制结构化文本', 'Summary copied');
+        } catch (e) {
+          showToast('复制失败，请点击下载回执', 'Copy failed, please download .txt');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // =========================================================
+      // LANGUAGE SWITCHING
+      // =========================================================
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.body.classList.remove('lang-bi', 'lang-zh', 'lang-en');
+        document.body.classList.add('lang-' + lang);
+        document.querySelectorAll('.lang-switch').forEach(btn => {
+          const active = btn.dataset.setLang === lang;
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-navy-800', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-slate-200', !active);
+        });
+      }
+
+      // =========================================================
+      // INITIALIZE BOTH FORMS
+      // =========================================================
+      // Track 1 chips
+      renderSingleChips('orgTypeGroup', ORG_TYPES, demandState, 'orgType', 'orgType', 'orgType', '', () => { saveDraft(); updateProgress(); });
+      renderMultiChips('projectTypeGroup', PROJECT_TYPES, demandState, 'projectTypes', true, null, '', () => { saveDraft(); updateProgress(); });
+      renderMultiChips('processGroup', PROCESSES, demandState, 'processes', false, 'processes', '', () => { saveDraft(); updateProgress(); });
+      renderMultiChips('coopModeGroup', COOP_MODES, demandState, 'coopModes', false, 'coopModes', '', () => { saveDraft(); updateProgress(); });
+      renderMultiChips('complianceGroup', COMPLIANCE_LIST, demandState, 'compliance', true, null, '', () => { saveDraft(); updateProgress(); });
+
+      // Track 2 chips
+      renderSingleChips('vCategoryGroup', VENDOR_CATEGORIES, vendorState, 'category', 'vCategory', 'vCategory', 'vendor-chip', () => { saveVendorDraft(); updateVendorProgress(); });
+      renderMultiChips('vCertGroup', VENDOR_CERTS, vendorState, 'certs', true, null, 'vendor-chip', () => { saveVendorDraft(); updateVendorProgress(); });
+      renderMultiChips('vReadinessGroup', VENDOR_READINESS, vendorState, 'readiness', true, null, 'vendor-chip', () => { saveVendorDraft(); updateVendorProgress(); });
+      renderMultiChips('vMarketGroup', VENDOR_MARKETS, vendorState, 'markets', true, 'vMarkets', 'vendor-chip', () => { saveVendorDraft(); updateVendorProgress(); });
+      renderMultiChips('vCoopGroup', VENDOR_COOPS, vendorState, 'coops', false, 'vCoops', 'vendor-chip', () => { saveVendorDraft(); updateVendorProgress(); });
+
+      loadDraft();
+      loadVendorDraft();
+      updateProgress();
+      updateVendorProgress();
+
+      // Check URL ?track=demand or ?track=vendor
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const t = params.get('track');
+        if (t === 'demand' || t === 'vendor') {
+          switchTrack(t);
+        }
+      } catch (e) {}
+
+      // =========================================================
+      // EVENT LISTENERS
+      // =========================================================
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTrack(null));
+      document.getElementById('chooseDemandTrackBtn').addEventListener('click', () => switchTrack('demand'));
+      document.getElementById('chooseVendorTrackBtn').addEventListener('click', () => switchTrack('vendor'));
+      document.getElementById('backToSelectorBtn').addEventListener('click', () => switchTrack(null));
+      document.getElementById('tabDemandBtn').addEventListener('click', () => switchTrack('demand'));
+      document.getElementById('tabVendorBtn').addEventListener('click', () => switchTrack('vendor'));
+
+      document.querySelectorAll('.lang-switch').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.setLang));
+      });
+
+      // Track 1 input listeners
+      ['orgName', 'country', 'contactName', 'email', 'phone', 'timeline', 'workload', 'techNotes', 'budget'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => { hideError(id, id); saveDraft(); updateProgress(); });
+        el.addEventListener('change', () => { hideError(id, id); saveDraft(); updateProgress(); });
+      });
+      ['joinMarketplace', 'joinIcrca'].forEach(id => {
+        document.getElementById(id).addEventListener('change', saveDraft);
+      });
+
+      // Track 2 input listeners
+      ['vCompanyName', 'vCity', 'vWebsite', 'vContactName', 'vEmail', 'vPhone', 'vPriceLead', 'vOverseasCases', 'vRemarks'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => { hideError(id, id); saveVendorDraft(); updateVendorProgress(); });
+        el.addEventListener('change', () => { hideError(id, id); saveVendorDraft(); updateVendorProgress(); });
+      });
+
+      // Add Product Button
+      document.getElementById('addProductBtn').addEventListener('click', () => {
+        createProductCard();
+        saveVendorDraft();
+        updateVendorProgress();
+      });
+
+      // Benefits Toggles
+      document.getElementById('toggleBenefitsBtn').addEventListener('click', () => {
+        document.getElementById('benefitsPanel').classList.toggle('hidden');
+        document.getElementById('benefitsChevron').classList.toggle('rotate-180');
+      });
+      document.getElementById('toggleVendorBenefitsBtn').addEventListener('click', () => {
+        document.getElementById('vendorBenefitsPanel').classList.toggle('hidden');
+        document.getElementById('vendorBenefitsChevron').classList.toggle('rotate-180');
+      });
+
+      // Track 1 Demo Fill & Reset
+      document.getElementById('fillDemoBtn').addEventListener('click', () => {
+        document.getElementById('orgName').value = 'Al-Futtaim Smart Construction LLC';
+        demandState.orgType = 'epc';
+        document.getElementById('country').value = '阿联酋 / UAE';
+        document.getElementById('contactName').value = 'Ahmed Al-Mansoor / Head of Construction Tech';
+        document.getElementById('email').value = 'a.mansoor@alfuttaim-demo.ae';
+        document.getElementById('phone').value = '+971 50 123 4567';
+        demandState.projectTypes = new Set(['res', 'pub']);
+        demandState.processes = new Set(['floor', 'wall', 'inspect']);
+        document.getElementById('timeline').value = '3–6个月 / 3–6 months';
+        document.getElementById('workload').value = '120,000 m² (4 Residential Towers)';
+        document.getElementById('techNotes').value = 'High ambient temperature (up to 45°C), 230V/50Hz site power, requires English UI & on-site operator training.';
+        demandState.coopModes = new Set(['pilot', 'rent']);
+        document.getElementById('budget').value = '20万–50万美元 / $200,000 – $500,000';
+        demandState.compliance = new Set(['saso', 'ce']);
+        document.getElementById('joinMarketplace').checked = true;
+        document.getElementById('joinIcrca').checked = true;
+        syncDemandChipUI();
+        document.querySelectorAll('#cooperationForm .err-msg').forEach(e => e.classList.add('hidden'));
+        document.querySelectorAll('#cooperationForm .field-error').forEach(e => e.classList.remove('field-error'));
+        saveDraft();
+        updateProgress();
+        showToast('已填充海外项目示例数据', 'Sample overseas project filled');
+      });
+
+      document.getElementById('resetFormBtn').addEventListener('click', () => {
+        document.getElementById('cooperationForm').reset();
+        demandState.orgType = '';
+        demandState.projectTypes.clear();
+        demandState.processes.clear();
+        demandState.coopModes.clear();
+        demandState.compliance.clear();
+        syncDemandChipUI();
+        document.querySelectorAll('#cooperationForm .err-msg').forEach(e => e.classList.add('hidden'));
+        document.querySelectorAll('#cooperationForm .field-error').forEach(e => e.classList.remove('field-error'));
+        try { localStorage.removeItem(STORAGE_KEY_DEMAND); } catch (e) {}
+        updateProgress();
+        showToast('海外需求表单已清空', 'Demand form reset');
+      });
+
+      // Track 2 Demo Fill & Reset
+      document.getElementById('fillVendorDemoBtn').addEventListener('click', () => {
+        document.getElementById('vCompanyName').value = '华建智造建筑机器人科技有限公司 / Huajian Smart Construction Robotics Co., Ltd.';
+        vendorState.category = 'oem';
+        document.getElementById('vCity').value = '上海市 / Shanghai';
+        document.getElementById('vWebsite').value = 'https://www.huajian-robotics-demo.cn';
+        document.getElementById('vContactName').value = '李伟 / 海外业务总监 (Director of Global Sales)';
+        document.getElementById('vEmail').value = 'liwei@huajian-demo.cn';
+        document.getElementById('vPhone').value = '+86 138 0013 8000 / WeChat: liwei_robotics';
+
+        document.getElementById('productListContainer').innerHTML = '';
+        createProductCard({
+          name: 'HJ-F200 智能混凝土地坪抹平机器人 / Smart Floor Screeding Robot',
+          process: '地坪整平与研磨 / Floor Screeding & Grinding',
+          specs: '效率 220 m²/h，激光平整度 ≤2mm，双电续航 8 小时',
+          stage: '已规模化商用 / Mass Commercialized'
+        });
+        createProductCard({
+          name: 'HJ-P500 室内腻子乳胶漆喷涂机器人 / Interior Wall Painting Robot',
+          process: '墙面抹灰与喷涂 / Plastering & Painting',
+          specs: '覆盖高度 3.6m，综合效率为人工 3.5 倍，支持 BIM 路径导入',
+          stage: '小批量工地验证 / Pilot Verified'
+        });
+
+        vendorState.certs = new Set(['ce', 'iso']);
+        vendorState.readiness = new Set(['en_ui', 'power', 'docs', 'spares']);
+        vendorState.markets = new Set(['gcc', 'asean', 'ea']);
+        vendorState.coops = new Set(['mkt', 'epc', 'agent', 'icrca']);
+        document.getElementById('vPriceLead').value = 'FOB $28,000 – $45,000 / 标准交期 25–35 天';
+        document.getElementById('vOverseasCases').value = '上海机场联络线示范工地、新加坡 HDB 组屋试点项目';
+        document.getElementById('vRemarks').value = '期待入驻建筑机器人超市出海专区，对接沙特及新加坡 EPC 总包商，并申请参与 2026 ICRCA 国际赛事性能测评。';
+
+        syncVendorChipUI();
+        document.querySelectorAll('#vendorForm .err-msg').forEach(e => e.classList.add('hidden'));
+        document.querySelectorAll('#vendorForm .field-error').forEach(e => e.classList.remove('field-error'));
+        saveVendorDraft();
+        updateVendorProgress();
+        showToast('已填充中国厂商产品推荐示例', 'Sample manufacturer data filled');
+      });
+
+      document.getElementById('resetVendorFormBtn').addEventListener('click', () => {
+        document.getElementById('vendorForm').reset();
+        vendorState.category = '';
+        vendorState.certs.clear();
+        vendorState.readiness.clear();
+        vendorState.markets.clear();
+        vendorState.coops.clear();
+        document.getElementById('productListContainer').innerHTML = '';
+        createProductCard();
+        syncVendorChipUI();
+        document.querySelectorAll('#vendorForm .err-msg').forEach(e => e.classList.add('hidden'));
+        document.querySelectorAll('#vendorForm .field-error').forEach(e => e.classList.remove('field-error'));
+        try { localStorage.removeItem(STORAGE_KEY_VENDOR); } catch (e) {}
+        updateVendorProgress();
+        showToast('厂商表单已清空', 'Vendor form reset');
+      });
+
+      // =========================================================
+      // SUBMIT HANDLER: TRACK 1 (OVERSEAS DEMAND)
+      // =========================================================
+      document.getElementById('cooperationForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let firstInvalid = null;
+
+        const orgName = document.getElementById('orgName').value.trim();
+        const country = document.getElementById('country').value;
+        const contactName = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('email').value.trim();
+
+        if (!orgName) { showError('orgName', 'orgName'); firstInvalid = firstInvalid || document.getElementById('orgName'); }
+        if (!demandState.orgType) { showError('orgType'); firstInvalid = firstInvalid || document.getElementById('orgTypeGroup'); }
+        if (!country) { showError('country', 'country'); firstInvalid = firstInvalid || document.getElementById('country'); }
+        if (!contactName) { showError('contactName', 'contactName'); firstInvalid = firstInvalid || document.getElementById('contactName'); }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', 'email'); firstInvalid = firstInvalid || document.getElementById('email'); }
+        if (demandState.processes.size === 0) { showError('processes'); firstInvalid = firstInvalid || document.getElementById('processGroup'); }
+        if (demandState.coopModes.size === 0) { showError('coopModes'); firstInvalid = firstInvalid || document.getElementById('coopModeGroup'); }
+
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('请完善标红必填项', 'Please complete highlighted required fields');
+          return;
+        }
+
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const refId = 'CABR-GL-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
+        const timestamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+
+        const orgTypeLabel = formatSingleLabel(demandState.orgType, ORG_TYPES);
+        const projectTypesLabel = formatLabels(Array.from(demandState.projectTypes), PROJECT_TYPES);
+        const processesLabel = formatLabels(Array.from(demandState.processes), PROCESSES);
+        const coopModesLabel = formatLabels(Array.from(demandState.coopModes), COOP_MODES);
+        const complianceLabel = formatLabels(Array.from(demandState.compliance), COMPLIANCE_LIST);
+        const phone = document.getElementById('phone').value.trim();
+        const timeline = document.getElementById('timeline').value;
+        const workload = document.getElementById('workload').value.trim();
+        const techNotes = document.getElementById('techNotes').value.trim();
+        const budget = document.getElementById('budget').value;
+        const joinMarketplace = document.getElementById('joinMarketplace').checked;
+        const joinIcrca = document.getElementById('joinIcrca').checked;
+
+        const plainText = [
+          '=== 建筑机器人全球合作需求回执 / Global Construction Robotics Demand Receipt ===',
+          '通道 / Track: 海外需求与项目合作 / Overseas Demand & Project Cooperation',
+          '回执编号 / Ref ID: ' + refId,
+          '提交时间 / Submitted At: ' + timestamp,
+          '',
+          '[01 基础与机构信息 / Organization & Contact]',
+          '- 机构名称 / Organization: ' + orgName,
+          '- 机构类型 / Type: ' + orgTypeLabel,
+          '- 国家或地区 / Country/Region: ' + country,
+          '- 联系人 / Contact: ' + contactName,
+          '- 电子邮箱 / Email: ' + email,
+          '- 电话/WhatsApp/微信 / Phone: ' + (phone || 'N/A'),
+          '',
+          '[02 项目与施工场景 / Project & Scenario]',
+          '- 项目类型 / Project Type: ' + projectTypesLabel,
+          '- 拟应用施工工序 / Processes: ' + processesLabel,
+          '- 预计进场时间 / Timeline: ' + (timeline || 'N/A'),
+          '- 工程量规模 / Workload: ' + (workload || 'N/A'),
+          '- 工况与技术要求 / Technical Notes: ' + (techNotes || 'N/A'),
+          '',
+          '[03 合作模式与合规 / Cooperation & Compliance]',
+          '- 意向合作模式 / Cooperation Mode: ' + coopModesLabel,
+          '- 目标预算 / Budget: ' + (budget || 'N/A'),
+          '- 合规认证要求 / Compliance: ' + complianceLabel,
+          '- 建筑机器人超市平台对接 / Marketplace: ' + (joinMarketplace ? '是 / Yes' : '否 / No'),
+          '- ICRCA 赛事联盟咨询 / ICRCA Alliance: ' + (joinIcrca ? '是 / Yes' : '否 / No'),
+          '',
+          '官方对接邮箱 / Official Contact: zhaozheyi@cabr-sh.com | +86 186 1606 4850',
+          'ICRCA 秘书处 / Secretariat: ICRCA.RoboticsCompetition@gmail.com'
+        ].join('\n');
+
+        const rows = [
+          ['合作通道 / Track', '海外需求与项目合作 / Overseas Demand'],
+          ['机构名称 / Organization', orgName],
+          ['机构类型 / Type', orgTypeLabel],
+          ['国家/地区 / Country', country],
+          ['联系人 / Contact', contactName],
+          ['电子邮箱 / Email', email],
+          ['电话/WhatsApp/微信', phone || '—'],
+          ['项目类型 / Project', projectTypesLabel],
+          ['施工工序 / Processes', processesLabel],
+          ['预计时间 / Timeline', timeline || '—'],
+          ['工程量规模 / Scale', workload || '—'],
+          ['合作模式 / Mode', coopModesLabel],
+          ['目标预算 / Budget', budget || '—'],
+          ['认证要求 / Compliance', complianceLabel],
+          ['平台与联盟 / Channels', [
+            joinMarketplace ? '建筑机器人超市 / Marketplace' : null,
+            joinIcrca ? 'ICRCA 赛事联盟 / Alliance' : null
+          ].filter(Boolean).join('；') || '—']
+        ];
+        if (techNotes) rows.push(['现场工况与技术要求 / Technical Notes', techNotes, true]);
+
+        renderReceipt({
+          track: 'demand',
+          refId,
+          timestamp,
+          rows,
+          plainText,
+          ccIcrca: joinIcrca,
+          emailSubject: '[建筑机器人海外需求 / Global Demand] ' + orgName + ' - ' + refId
+        });
+        showToast('海外需求回执已生成', 'Demand receipt generated');
+      });
+
+      // =========================================================
+      // SUBMIT HANDLER: TRACK 2 (CHINESE MANUFACTURERS)
+      // =========================================================
+      document.getElementById('vendorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let firstInvalid = null;
+
+        const companyName = document.getElementById('vCompanyName').value.trim();
+        const city = document.getElementById('vCity').value.trim();
+        const contactName = document.getElementById('vContactName').value.trim();
+        const email = document.getElementById('vEmail').value.trim();
+        const phone = document.getElementById('vPhone').value.trim();
+        const products = collectProducts().filter(p => p.name || p.process);
+        const validProducts = products.filter(p => p.name && p.process);
+
+        if (!companyName) { showError('vCompanyName', 'vCompanyName'); firstInvalid = firstInvalid || document.getElementById('vCompanyName'); }
+        if (!vendorState.category) { showError('vCategory'); firstInvalid = firstInvalid || document.getElementById('vCategoryGroup'); }
+        if (!city) { showError('vCity', 'vCity'); firstInvalid = firstInvalid || document.getElementById('vCity'); }
+        if (!contactName) { showError('vContactName', 'vContactName'); firstInvalid = firstInvalid || document.getElementById('vContactName'); }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('vEmail', 'vEmail'); firstInvalid = firstInvalid || document.getElementById('vEmail'); }
+        if (!phone) { showError('vPhone', 'vPhone'); firstInvalid = firstInvalid || document.getElementById('vPhone'); }
+        if (validProducts.length === 0) { showError('vProducts'); firstInvalid = firstInvalid || document.getElementById('productListContainer'); }
+        if (vendorState.markets.size === 0) { showError('vMarkets'); firstInvalid = firstInvalid || document.getElementById('vMarketGroup'); }
+        if (vendorState.coops.size === 0) { showError('vCoops'); firstInvalid = firstInvalid || document.getElementById('vCoopGroup'); }
+
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('请完善标红必填项', 'Please complete highlighted required fields');
+          return;
+        }
+
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const refId = 'CABR-CN-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
+        const timestamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+
+        const categoryLabel = formatSingleLabel(vendorState.category, VENDOR_CATEGORIES);
+        const certsLabel = formatLabels(Array.from(vendorState.certs), VENDOR_CERTS);
+        const readinessLabel = formatLabels(Array.from(vendorState.readiness), VENDOR_READINESS);
+        const marketsLabel = formatLabels(Array.from(vendorState.markets), VENDOR_MARKETS);
+        const coopsLabel = formatLabels(Array.from(vendorState.coops), VENDOR_COOPS);
+        const website = document.getElementById('vWebsite').value.trim();
+        const priceLead = document.getElementById('vPriceLead').value.trim();
+        const overseasCases = document.getElementById('vOverseasCases').value.trim();
+        const remarks = document.getElementById('vRemarks').value.trim();
+
+        const productsText = validProducts.map((p, idx) =>
+          (idx + 1) + '. ' + p.name + ' | 工序: ' + p.process + ' | 成熟度: ' + p.stage + (p.specs ? ' | 核心指标: ' + p.specs : '')
+        ).join('\n');
+
+        const plainText = [
+          '=== 中国建筑机器人厂商合作与产品推荐回执 / Chinese Manufacturer Submission Receipt ===',
+          '通道 / Track: 中国建筑机器人厂商合作与产品推荐 / Chinese Manufacturer & Product Submission',
+          '回执编号 / Ref ID: ' + refId,
+          '提交时间 / Submitted At: ' + timestamp,
+          '',
+          '[01 企业与联络信息 / Company & Contact]',
+          '- 企业名称 / Company: ' + companyName,
+          '- 企业类别 / Category: ' + categoryLabel,
+          '- 总部城市 / HQ City: ' + city,
+          '- 官网/手册 / Website: ' + (website || 'N/A'),
+          '- 联系人 / Contact: ' + contactName,
+          '- 电子邮箱 / Email: ' + email,
+          '- 手机/微信 / Phone/WeChat: ' + phone,
+          '',
+          '[02 推荐出海产品 / Recommended Products]',
+          productsText,
+          '- 已有国际认证 / Certifications: ' + certsLabel,
+          '- 出海适配能力 / Overseas Readiness: ' + readinessLabel,
+          '',
+          '[03 出海目标与合作诉求 / Targets & Cooperation]',
+          '- 意向出海市场 / Target Markets: ' + marketsLabel,
+          '- 期望合作方式 / Cooperation Modes: ' + coopsLabel,
+          '- 参考价格与交期 / Price & Lead Time: ' + (priceLead || 'N/A'),
+          '- 代表性案例 / Case References: ' + (overseasCases || 'N/A'),
+          '- 其他说明 / Remarks: ' + (remarks || 'N/A'),
+          '',
+          '官方对接邮箱 / Official Contact: zhaozheyi@cabr-sh.com | +86 186 1606 4850',
+          'ICRCA 秘书处 / Secretariat: ICRCA.RoboticsCompetition@gmail.com'
+        ].join('\n');
+
+        const rows = [
+          ['合作通道 / Track', '中国厂商合作与产品推荐 / Chinese Manufacturer'],
+          ['企业名称 / Company', companyName],
+          ['企业类别 / Category', categoryLabel],
+          ['总部城市 / HQ City', city],
+          ['联系人 / Contact', contactName],
+          ['电子邮箱 / Email', email],
+          ['手机 / 微信', phone],
+          ['官网 / 手册', website || '—'],
+          ['推荐出海产品 / Products', productsText, true],
+          ['已有国际认证 / Certifications', certsLabel],
+          ['出海适配能力 / Readiness', readinessLabel],
+          ['意向出海市场 / Target Markets', marketsLabel],
+          ['期望合作方式 / Cooperation', coopsLabel],
+          ['参考价格与交期 / Price & Lead', priceLead || '—'],
+          ['标杆案例 / Cases', overseasCases || '—']
+        ];
+        if (remarks) rows.push(['其他补充说明 / Remarks', remarks, true]);
+
+        renderReceipt({
+          track: 'vendor',
+          refId,
+          timestamp,
+          rows,
+          plainText,
+          ccIcrca: vendorState.coops.has('icrca'),
+          emailSubject: '[中国厂商出海合作与产品推荐 / Vendor Submission] ' + companyName + ' - ' + refId
+        });
+        showToast('厂商产品推荐回执已生成', 'Vendor receipt generated');
+      });
+
+      // =========================================================
+      // RECEIPT ACTION BUTTONS
+      // =========================================================
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        if (lastSubmission) copyText(lastSubmission.plainText);
+      });
+
+      document.getElementById('downloadReceiptBtn').addEventListener('click', () => {
+        if (!lastSubmission) return;
+        const blob = new Blob([lastSubmission.plainText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = lastSubmission.refId + (lastSubmission.track === 'vendor' ? '_Vendor_Products.txt' : '_Overseas_Demand.txt');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('已下载回执文件', 'Receipt downloaded');
+      });
+
+      document.getElementById('editFormBtn').addEventListener('click', () => {
+        if (lastSubmission && lastSubmission.track) {
+          switchTrack(lastSubmission.track);
+        } else {
+          switchTrack(null);
+        }
+      });
+
+      document.getElementById('newFormBtn').addEventListener('click', () => {
+        switchTrack(null);
+      });
+
+      // =========================================================
+      // QR MODAL LOGIC
+      // =========================================================
+      const qrModal = document.getElementById('qrModal');
+      const qrUrlInput = document.getElementById('qrUrlInput');
+      if (
+        window.location &&
+        /^https?:\/\//.test(window.location.href) &&
+        !/googleusercontent\.com|localhost|127\.0\.0\.1|webcontainer|sandbox/i.test(window.location.hostname)
+      ) {
+        qrUrlInput.value = window.location.href.split('?')[0];
+      }
+
+      document.querySelectorAll('.qr-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          qrMode = btn.dataset.qrMode;
+          document.querySelectorAll('.qr-mode-btn').forEach(b => {
+            const active = b.dataset.qrMode === qrMode;
+            b.className = active
+              ? 'qr-mode-btn px-2.5 py-1 rounded-md bg-navy-700 text-white font-semibold cursor-pointer'
+              : 'qr-mode-btn px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium cursor-pointer';
+          });
+          renderQrCanvas();
+        });
+      });
+
+      document.getElementById('openQrBtn').addEventListener('click', () => {
+        qrModal.classList.remove('hidden');
+        renderQrCanvas();
+      });
+      document.getElementById('closeQrBtn').addEventListener('click', () => qrModal.classList.add('hidden'));
+      document.getElementById('closeQrBtn2').addEventListener('click', () => qrModal.classList.add('hidden'));
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) qrModal.classList.add('hidden');
+      });
+      document.getElementById('refreshQrBtn').addEventListener('click', () => {
+        renderQrCanvas();
+        showToast('二维码已更新', 'QR code updated');
+      });
+      document.getElementById('downloadQrBtn').addEventListener('click', () => {
+        const canvas = document.getElementById('qrCanvas');
+        const link = document.createElement('a');
+        link.download = 'Section_10_3_' + qrMode + '_QR.png';
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('已下载高清二维码图片', 'QR PNG downloaded');
+      });
+    })();
+  </script>
+</body>
+</html>
